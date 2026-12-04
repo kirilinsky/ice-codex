@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translation = DefInjected, like any def: <defName>.<field>, lists by number from 0. -->
+<LanguageData>
+  <AnyMod_Codex_Cider.label>Beerencider</AnyMod_Codex_Cider.label>
+  <AnyMod_Codex_Cider.text>Gepresste Beeren, ein wenig Prickeln. Süß, leicht, und die Kolonisten lieben ihn nach einem langen Tag.</AnyMod_Codex_Cider.text>
+
+  <AnyMod_Codex_Chain.label>Von Beeren zu Cider</AnyMod_Codex_Chain.label>
+  <AnyMod_Codex_Chain.text>Drei Schritte, keine Magie.</AnyMod_Codex_Chain.text>
+  <AnyMod_Codex_Chain.steps.0.label>Beeren</AnyMod_Codex_Chain.steps.0.label>
+  <AnyMod_Codex_Chain.steps.0.arrow>pressen</AnyMod_Codex_Chain.steps.0.arrow>
+  <AnyMod_Codex_Chain.steps.1.label>Cider</AnyMod_Codex_Chain.steps.1.label>
+  <AnyMod_Codex_Chain.steps.1.arrow>servieren</AnyMod_Codex_Chain.steps.1.arrow>
+  <AnyMod_Codex_Chain.steps.2.label>Party!</AnyMod_Codex_Chain.steps.2.label>
+
+  <AnyMod_Codex_Facts.label>Wissenswertes über Cider</AnyMod_Codex_Facts.label>
+  <AnyMod_Codex_Facts.points.0.text>Kühl lagern: in der Hitze verdirbt er.</AnyMod_Codex_Facts.points.0.text>
+  <AnyMod_Codex_Facts.points.1.text>Ein Glas nach der Arbeit hebt die Stimmung.</AnyMod_Codex_Facts.points.1.text>
+  <AnyMod_Codex_Facts.points.2.text>Jede Beere tut es.</AnyMod_Codex_Facts.points.2.text>
+  <AnyMod_Codex_Facts.points.3.text>Oder eine einfache Liste,</AnyMod_Codex_Facts.points.3.text>
+  <AnyMod_Codex_Facts.points.4.text>ein Punkt pro Zeile.</AnyMod_Codex_Facts.points.4.text>
+
+  <AnyMod_Codex_Pressing.label>Cider pressen</AnyMod_Codex_Pressing.label>
+  <AnyMod_Codex_Pressing.tip>Stell die Presse neben den Kühlraum: frische Beeren, kurze Wege.</AnyMod_Codex_Pressing.tip>
+
+  <AnyMod_Codex_Press.label>Ciderpresse</AnyMod_Codex_Press.label>
+  <AnyMod_Codex_Press.text>Eine hölzerne Presse für Beeren. Braucht die Forschung Brauen.</AnyMod_Codex_Press.text>
+  <AnyMod_Codex_Press.tip>Achtung: eine Presse reicht für die ganze Kolonie.</AnyMod_Codex_Press.tip>
+
+  <AnyMod_Codex_Year.label>Cider durchs Jahr</AnyMod_Codex_Year.label>
+  <AnyMod_Codex_Year.text>Jede Jahreszeit hat ihren Cider. Wähle eine.</AnyMod_Codex_Year.text>
+  <AnyMod_Codex_Year.tabs.0.label>Sommer</AnyMod_Codex_Year.tabs.0.label>
+  <AnyMod_Codex_Year.tabs.0.text>Überall Beeren: jeden Tag pressen.</AnyMod_Codex_Year.tabs.0.text>
+  <AnyMod_Codex_Year.tabs.0.points.0.text>Beeren am Morgen pflücken.</AnyMod_Codex_Year.tabs.0.points.0.text>
+  <AnyMod_Codex_Year.tabs.1.label>Herbst</AnyMod_Codex_Year.tabs.1.label>
+  <AnyMod_Codex_Year.tabs.1.text>Die letzten Beeren geben den süßesten Cider.</AnyMod_Codex_Year.tabs.1.text>
+  <AnyMod_Codex_Year.tabs.1.tip>Jetzt den Kühlraum füllen.</AnyMod_Codex_Year.tabs.1.tip>
+  <AnyMod_Codex_Year.tabs.2.label>Winter</AnyMod_Codex_Year.tabs.2.label>
+  <AnyMod_Codex_Year.tabs.2.text>Draußen keine Beeren: gefrorene gehen auch.</AnyMod_Codex_Year.tabs.2.text>
+  <AnyMod_Codex_Year.tabs.2.points.0.text>Ein Kühlraum voller Beeren = Cider den ganzen Winter.</AnyMod_Codex_Year.tabs.2.points.0.text>
+
+  <AnyMod_Codex_Berries.label>Welche Beeren?</AnyMod_Codex_Berries.label>
+  <AnyMod_Codex_Berries.text>Was in die Presse kommt und was herauskommt.</AnyMod_Codex_Berries.text>
+  <AnyMod_Codex_Berries.table.caption>Pro 10 Beeren</AnyMod_Codex_Berries.table.caption>
+  <AnyMod_Codex_Berries.table.header.0>Beeren</AnyMod_Codex_Berries.table.header.0>
+  <AnyMod_Codex_Berries.table.header.1>Cider</AnyMod_Codex_Berries.table.header.1>
+  <AnyMod_Codex_Berries.table.header.2>Geschmack</AnyMod_Codex_Berries.table.header.2>
+  <AnyMod_Codex_Berries.table.rows.0.cells.0.text>Wilde Beeren</AnyMod_Codex_Berries.table.rows.0.cells.0.text>
+  <AnyMod_Codex_Berries.table.rows.0.cells.2.text>süß</AnyMod_Codex_Berries.table.rows.0.cells.2.text>
+  <AnyMod_Codex_Berries.table.rows.1.cells.0.text>Gefrorene Beeren</AnyMod_Codex_Berries.table.rows.1.cells.0.text>
+  <AnyMod_Codex_Berries.table.rows.1.cells.2.text>etwas fade</AnyMod_Codex_Berries.table.rows.1.cells.2.text>
+  <AnyMod_Codex_Berries.table.rows.2.cells.0.text>Reife späte Beeren</AnyMod_Codex_Berries.table.rows.2.cells.0.text>
+  <AnyMod_Codex_Berries.table.rows.2.cells.2.text>sehr süß</AnyMod_Codex_Berries.table.rows.2.cells.2.text>
+  <AnyMod_Codex_Berries.table.rows.3.cells.0.text>Eigene Beeren? Füg eine Zeile hinzu.</AnyMod_Codex_Berries.table.rows.3.cells.0.text>
+
+  <AnyMod_Codex_Ghost.label>Der Kellergeist</AnyMod_Codex_Ghost.label>
+  <AnyMod_Codex_Ghost.text>Lass ein Glas Cider über Nacht im Keller stehen. Am Morgen ist es leer.</AnyMod_Codex_Ghost.text>
+  <AnyMod_Codex_Ghost.secret>Niemand weiß, wer ihn trinkt. Der Koch hat einen Verdacht.</AnyMod_Codex_Ghost.secret>
+</LanguageData>

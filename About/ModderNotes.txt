@@ -1,0 +1,16 @@
+ICE: Codex - notes for mod authors
+==================================
+
+The full guide is About/Guide.md (in this folder): a tutorial from zero to a
+full chapter, every field, the icon names, the C# API, troubleshooting.
+
+In one breath: a Codex article is an ordinary def (ICE.CodexFolderDef /
+ICE.CodexCardDef) in your own mod. Put them in a folder that loads only with a
+Codex - LoadFolders.xml:
+
+  <v1.7>
+    <li>/</li>
+    <li IfModActive="kir.ice.codex">Codex</li>
+  </v1.7>
+
+No dependency, no C#, translated like any def.

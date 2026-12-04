@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The mod's own content: one item, one workbench, one recipe. Nothing here knows about the Codex. -->
+<Defs>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>AnyMod_BerryCider</defName>
+    <label>berry cider</label>
+    <description>Pressed berries, a little fizz. Sweet and light.</description>
+    <graphicData>
+      <texPath>Things/Item/Drug/Beer</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <stackLimit>25</stackLimit>
+    <statBases>
+      <MarketValue>9</MarketValue>
+      <Mass>0.3</Mass>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="BenchBase">
+    <defName>AnyMod_CiderPress</defName>
+    <label>cider press</label>
+    <description>A wooden press: berries go in, juice comes out.</description>
+    <thingClass>Building_WorkTable</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Production/TableBrewery</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3.5,1.5)</drawSize>
+    </graphicData>
+    <costList>
+      <WoodLog>80</WoodLog>
+    </costList>
+    <altitudeLayer>Building</altitudeLayer>
+    <fillPercent>0.5</fillPercent>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <WorkToBuild>1500</WorkToBuild>
+      <MaxHitPoints>150</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+    </statBases>
+    <size>(3,1)</size>
+    <designationCategory>Production</designationCategory>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <hasInteractionCell>True</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <surfaceType>Item</surfaceType>
+    <inspectorTabs>
+      <li>ITab_Bills</li>
+    </inspectorTabs>
+    <researchPrerequisites>
+      <li>Brewing</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>AnyMod_MakeCider</defName>
+    <label>press berry cider</label>
+    <description>Press berries into cider.</description>
+    <jobString>Pressing cider.</jobString>
+    <workAmount>800</workAmount>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Brewing</soundWorking>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>RawBerries</li></thingDefs></filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>RawBerries</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <AnyMod_BerryCider>5</AnyMod_BerryCider>
+    </products>
+    <recipeUsers>
+      <li>AnyMod_CiderPress</li>
+    </recipeUsers>
+  </RecipeDef>
+
+</Defs>

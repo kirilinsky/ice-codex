@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <packageId>kir.ice.codex</packageId>
+  <modVersion>1.0.1</modVersion>
+  <name>ICE: Codex</name>
+  <author>Kir</author>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <loadBefore>
+    <li>kir.icecore</li>
+  </loadBefore>
+  <description>A picture guide inside the game: the "Codex" button opens a small illustrated wiki. Contents on the left (mods, folders, articles, all of it folds), one article on the right: big pictures, a few words, arrows, icons. Click any item picture to jump to its article.
+
+Under every article a folded list shows where the item is made and what it goes into, read from the game itself. Things your colony has not researched stay hidden until you do (setting).
+
+For mod authors: add your own chapter in plain XML - articles, arrow chains, recipes, tabs, tables, spoilers, 100+ built-in icons. No C#, no dependency. Full guide: About/Guide.md.
+
+No requirements, works with any mod list. Part of ICE — Immersive Cultures Expanded.</description>
+</ModMetaData>

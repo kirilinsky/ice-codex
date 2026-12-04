@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ICE_Codex_Search>Поиск…</ICE_Codex_Search>
+  <ICE_Codex_Empty>В кодексе пока ничего нет.</ICE_Codex_Empty>
+  <ICE_Codex_NoResults>Ничего не найдено.</ICE_Codex_NoResults>
+  <ICE_Codex_Back>◀ Назад</ICE_Codex_Back>
+  <ICE_Codex_SeeAlso>Смотри также</ICE_Codex_SeeAlso>
+  <ICE_Codex_OpenArticle>Клик: открыть «{0}»</ICE_Codex_OpenArticle>
+  <ICE_Codex_HideLocked>Скрыть неизученное</ICE_Codex_HideLocked>
+  <ICE_Codex_HiddenTip>Статей скрыто до изучения: {0}. Сними галку, чтобы читать всё.</ICE_Codex_HiddenTip>
+  <ICE_Codex_TooMany>Показаны только первые {0}.</ICE_Codex_TooMany>
+  <ICE_Codex_More>Ещё: откуда берётся, куда идёт</ICE_Codex_More>
+  <ICE_Codex_MadeAt>Делают на</ICE_Codex_MadeAt>
+  <ICE_Codex_UsedIn>Идёт в</ICE_Codex_UsedIn>
+  <ICE_Codex_Dried>Сушка и соления</ICE_Codex_Dried>
+  <ICE_Codex_GrowsOn>Собирают с</ICE_Codex_GrowsOn>
+  <ICE_Codex_Gives>Урожай</ICE_Codex_Gives>
+  <ICE_Codex_Research>Исследования</ICE_Codex_Research>
+  <ICE_Codex_BuiltFrom>Строится из</ICE_Codex_BuiltFrom>
+  <ICE_Codex_MoreRows>и ещё {0}</ICE_Codex_MoreRows>
+  <ICE_Codex_Days>дней: {0}</ICE_Codex_Days>
+  <ICE_Settings_CodexHeader>Codex</ICE_Settings_CodexHeader>
+  <ICE_Settings_CodexHideLocked>Скрывать неизученное</ICE_Settings_CodexHideLocked>
+  <ICE_Settings_CodexHideLockedDesc>Статьи Codex о постройках и рецептах, которые колония ещё не изучила, скрыты — без спойлеров. Выключи, чтобы читать всё. Та же галка есть в окне Codex.</ICE_Settings_CodexHideLockedDesc>
+  <ICE_Codex_Spoiler>Пасхалка</ICE_Codex_Spoiler>
+  <ICE_Codex_SpoilerWarn>Здесь живёт пасхалка. Прочитаешь сейчас — испортишь сюрприз: лучше встретить её в игре.</ICE_Codex_SpoilerWarn>
+  <ICE_Codex_Reveal>Всё равно показать</ICE_Codex_Reveal>
+  <ICE_Codex_SpoilerHide>Пасхалка. Нажми, чтобы снова скрыть.</ICE_Codex_SpoilerHide>
+  <ICE_Codex_Secret>Спойлер: нажми, чтобы показать</ICE_Codex_Secret>
+  <ICE_Codex_Broken>В этой статье ошибка (мод: {0}). Остальной кодекс работает, подробности в логе.</ICE_Codex_Broken>
+  <ICE_Codex_ArticleProblems>В разметке этой статьи ошибки, она исправлена автоматически. Автору {0}: проверь {1} (в режиме разработчика список, подробности в логе).</ICE_Codex_ArticleProblems>
+</LanguageData>

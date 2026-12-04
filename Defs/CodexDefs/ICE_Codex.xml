@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <MainButtonDef>
+    <defName>ICE_Codex</defName>
+    <label>Codex</label>
+    <description>The ICE guide in pictures: recipes, chains, rare things and how it all works.</description>
+    <tabWindowClass>ICE.MainTabWindow_Codex</tabWindowClass>
+    <order>95</order>
+    <validWithoutMap>true</validWithoutMap>
+    <iconPath>UI/Buttons/MainButtons/ICE_Codex</iconPath>
+    <minimized>true</minimized> 
+    <modExtensions>
+      <li Class="ICE.CodexWindowExtension"> 
+        <windowSize>(1180,760)</windowSize>
+        <listWidth>290</listWidth>
+      </li>
+    </modExtensions>
+  </MainButtonDef>
+
+  <ICE.CodexCardDef>
+    <defName>ICE_Codex_Welcome</defName>
+    <label>How to read the Codex</label>
+    <order>0</order>
+    <glyph>Book</glyph>
+    <text>Pick an article on the left. Pictures first, words last.</text>
+    <tip>Click any item picture: it opens the article about it, or its info card.</tip>
+  </ICE.CodexCardDef>
+
+</Defs>

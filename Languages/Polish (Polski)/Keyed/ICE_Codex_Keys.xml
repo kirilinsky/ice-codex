@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ICE_Codex_Search>Szukaj…</ICE_Codex_Search>
+  <ICE_Codex_Empty>W kodeksie nic jeszcze nie ma.</ICE_Codex_Empty>
+  <ICE_Codex_NoResults>Nic nie znaleziono.</ICE_Codex_NoResults>
+  <ICE_Codex_Back>◀ Wstecz</ICE_Codex_Back>
+  <ICE_Codex_SeeAlso>Zobacz też</ICE_Codex_SeeAlso>
+  <ICE_Codex_OpenArticle>Kliknij: otwórz „{0}”</ICE_Codex_OpenArticle>
+  <ICE_Codex_HideLocked>Ukryj niezbadane</ICE_Codex_HideLocked>
+  <ICE_Codex_HiddenTip>Artykułów ukrytych do zbadania: {0}. Odznacz, by czytać wszystko.</ICE_Codex_HiddenTip>
+  <ICE_Codex_TooMany>Pokazano tylko pierwsze {0}.</ICE_Codex_TooMany>
+  <ICE_Codex_More>Więcej: skąd się bierze, dokąd idzie</ICE_Codex_More>
+  <ICE_Codex_MadeAt>Robione przy</ICE_Codex_MadeAt>
+  <ICE_Codex_UsedIn>Używane w</ICE_Codex_UsedIn>
+  <ICE_Codex_Dried>Suszenie i kiszenie</ICE_Codex_Dried>
+  <ICE_Codex_GrowsOn>Zbierane z</ICE_Codex_GrowsOn>
+  <ICE_Codex_Gives>Plon</ICE_Codex_Gives>
+  <ICE_Codex_Research>Badania</ICE_Codex_Research>
+  <ICE_Codex_BuiltFrom>Budowane z</ICE_Codex_BuiltFrom>
+  <ICE_Codex_MoreRows>+{0} więcej</ICE_Codex_MoreRows>
+  <ICE_Codex_Days>dni: {0}</ICE_Codex_Days>
+  <ICE_Settings_CodexHeader>Codex</ICE_Settings_CodexHeader>
+  <ICE_Settings_CodexHideLocked>Ukrywaj to, czego jeszcze nie zbadano</ICE_Settings_CodexHideLocked>
+  <ICE_Settings_CodexHideLockedDesc>Artykuły Codex o budynkach i przepisach, których kolonia jeszcze nie zbadała, są ukryte – bez spoilerów. Wyłącz, by czytać wszystko. Ten sam znacznik jest w oknie Codex.</ICE_Settings_CodexHideLockedDesc>
+  <ICE_Codex_Spoiler>Easter egg</ICE_Codex_Spoiler>
+  <ICE_Codex_SpoilerWarn>Mieszka tu easter egg. Przeczytasz teraz, zepsujesz niespodziankę: lepiej spotkać go w grze.</ICE_Codex_SpoilerWarn>
+  <ICE_Codex_Reveal>Pokaż mimo to</ICE_Codex_Reveal>
+  <ICE_Codex_SpoilerHide>Easter egg. Kliknij, aby znów ukryć.</ICE_Codex_SpoilerHide>
+  <ICE_Codex_Secret>Spoiler: kliknij, aby pokazać</ICE_Codex_Secret>
+  <ICE_Codex_Broken>Ten artykuł ma błąd (mod: {0}). Reszta kodeksu działa; szczegóły w logu.</ICE_Codex_Broken>
+  <ICE_Codex_ArticleProblems>Ten artykuł ma błędy w znacznikach i został poprawiony automatycznie. Autorze {0}: sprawdź {1} (tryb deweloperski pokazuje listę, szczegóły w logu).</ICE_Codex_ArticleProblems>
+</LanguageData>

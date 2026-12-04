@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>ICECodex</AssemblyName>
+    <RootNamespace>ICE</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <DebugType>none</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+
+    <RimWorldDir>$(HOME)/Library/Application Support/Steam/steamapps/common/RimWorld</RimWorldDir>
+    <RimWorldManaged>$(RimWorldDir)/RimWorld.app/Contents/MacOS</RimWorldManaged>
+    <!-- ICE: Codex (kir.ice.codex): no Harmony, no other dependency. Builds into the mod's Assemblies folder. Paths below = Steam on macOS; change RimWorldDir for your system. -->
+    <OutputPath>$(MSBuildProjectDirectory)/../Assemblies/</OutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(RimWorldManaged)/Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityStubs">
+      <HintPath>$(RimWorldManaged)/UnityStubs.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- Waylith: 1.7's engine assembly; UnityEngine.Material etc. are forwarded there (Graphics.DrawMesh in the vat). -->
+    <Reference Include="Waylith">
+      <HintPath>$(RimWorldManaged)/Waylith.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>
+

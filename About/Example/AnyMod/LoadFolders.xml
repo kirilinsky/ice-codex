@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<loadFolders>
+  <v1.7>
+    <!-- the mod itself: always -->
+    <li>/</li>
+    <!-- the Codex chapter: only when ICE: Codex is active -->
+    <li IfModActive="kir.ice.codex">Codex</li>
+  </v1.7>
+</loadFolders>

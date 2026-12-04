@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <packageId>anyauthor.anymod</packageId>
+  <name>AnyMod (ICE: Codex demo)</name>
+  <author>AnyAuthor</author>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>A tiny example mod: berry cider and a cider press, plus a Codex chapter that shows every Codex component. No dependency: the Codex articles load only when ICE: Codex is active.</description>
+</ModMetaData>

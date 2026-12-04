@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ICE_Codex_Search>Suchen…</ICE_Codex_Search>
+  <ICE_Codex_Empty>Im Kodex steht noch nichts.</ICE_Codex_Empty>
+  <ICE_Codex_NoResults>Nichts gefunden.</ICE_Codex_NoResults>
+  <ICE_Codex_Back>◀ Zurück</ICE_Codex_Back>
+  <ICE_Codex_SeeAlso>Siehe auch</ICE_Codex_SeeAlso>
+  <ICE_Codex_OpenArticle>Klick: „{0}“ öffnen</ICE_Codex_OpenArticle>
+  <ICE_Codex_HideLocked>Unerforschtes ausblenden</ICE_Codex_HideLocked>
+  <ICE_Codex_HiddenTip>{0} Artikel sind verborgen, bis deine Kolonie sie erforscht. Haken entfernen, um alles zu lesen.</ICE_Codex_HiddenTip>
+  <ICE_Codex_TooMany>Nur die ersten {0} angezeigt.</ICE_Codex_TooMany>
+  <ICE_Codex_More>Mehr: woher es kommt, wohin es geht</ICE_Codex_More>
+  <ICE_Codex_MadeAt>Hergestellt an</ICE_Codex_MadeAt>
+  <ICE_Codex_UsedIn>Verwendet in</ICE_Codex_UsedIn>
+  <ICE_Codex_Dried>Trocknen und Einlegen</ICE_Codex_Dried>
+  <ICE_Codex_GrowsOn>Geerntet von</ICE_Codex_GrowsOn>
+  <ICE_Codex_Gives>Ernte</ICE_Codex_Gives>
+  <ICE_Codex_Research>Forschung</ICE_Codex_Research>
+  <ICE_Codex_BuiltFrom>Gebaut aus</ICE_Codex_BuiltFrom>
+  <ICE_Codex_MoreRows>+{0} weitere</ICE_Codex_MoreRows>
+  <ICE_Codex_Days>{0} Tage</ICE_Codex_Days>
+  <ICE_Settings_CodexHeader>Codex</ICE_Settings_CodexHeader>
+  <ICE_Settings_CodexHideLocked>Noch nicht Erforschtes ausblenden</ICE_Settings_CodexHideLocked>
+  <ICE_Settings_CodexHideLockedDesc>Codex-Artikel über Gebäude und Rezepte, die deine Kolonie noch nicht erforscht hat, bleiben verborgen – keine Spoiler. Ausschalten, um alles zu lesen. Derselbe Haken ist im Codex-Fenster.</ICE_Settings_CodexHideLockedDesc>
+  <ICE_Codex_Spoiler>Easter Egg</ICE_Codex_Spoiler>
+  <ICE_Codex_SpoilerWarn>Hier wohnt ein Easter Egg. Wer jetzt liest, verdirbt die Überraschung: besser im Spiel entdecken.</ICE_Codex_SpoilerWarn>
+  <ICE_Codex_Reveal>Trotzdem zeigen</ICE_Codex_Reveal>
+  <ICE_Codex_SpoilerHide>Easter Egg. Klicken, um es wieder zu verbergen.</ICE_Codex_SpoilerHide>
+  <ICE_Codex_Secret>Spoiler: klicken zum Anzeigen</ICE_Codex_Secret>
+  <ICE_Codex_Broken>Dieser Artikel hat einen Fehler (Mod: {0}). Der Rest des Kodex funktioniert; Details im Log.</ICE_Codex_Broken>
+  <ICE_Codex_ArticleProblems>Dieser Artikel hat Fehler im Markup und wurde automatisch korrigiert. Autor von {0}: prüfe {1} (Dev-Modus zeigt die Liste, Details im Log).</ICE_Codex_ArticleProblems>
+</LanguageData>

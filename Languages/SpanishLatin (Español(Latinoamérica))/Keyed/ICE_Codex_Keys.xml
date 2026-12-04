@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ICE_Codex_Search>Buscar…</ICE_Codex_Search>
+  <ICE_Codex_Empty>Aún no hay nada en el códice.</ICE_Codex_Empty>
+  <ICE_Codex_NoResults>No se encontró nada.</ICE_Codex_NoResults>
+  <ICE_Codex_Back>◀ Atrás</ICE_Codex_Back>
+  <ICE_Codex_SeeAlso>Ver también</ICE_Codex_SeeAlso>
+  <ICE_Codex_OpenArticle>Clic: abrir "{0}"</ICE_Codex_OpenArticle>
+  <ICE_Codex_HideLocked>Ocultar lo no investigado</ICE_Codex_HideLocked>
+  <ICE_Codex_HiddenTip>{0} artículos ocultos hasta que tu colonia los investigue. Desmarca para leerlo todo.</ICE_Codex_HiddenTip>
+  <ICE_Codex_TooMany>Solo se muestran los primeros {0}.</ICE_Codex_TooMany>
+  <ICE_Codex_More>Más: de dónde viene, adónde va</ICE_Codex_More>
+  <ICE_Codex_MadeAt>Se hace en</ICE_Codex_MadeAt>
+  <ICE_Codex_UsedIn>Se usa en</ICE_Codex_UsedIn>
+  <ICE_Codex_Dried>Secado y encurtidos</ICE_Codex_Dried>
+  <ICE_Codex_GrowsOn>Se cosecha de</ICE_Codex_GrowsOn>
+  <ICE_Codex_Gives>Cosecha</ICE_Codex_Gives>
+  <ICE_Codex_Research>Investigación</ICE_Codex_Research>
+  <ICE_Codex_BuiltFrom>Se construye con</ICE_Codex_BuiltFrom>
+  <ICE_Codex_MoreRows>+{0} más</ICE_Codex_MoreRows>
+  <ICE_Codex_Days>{0} días</ICE_Codex_Days>
+  <ICE_Settings_CodexHeader>Codex</ICE_Settings_CodexHeader>
+  <ICE_Settings_CodexHideLocked>Ocultar lo que aún no se investigó</ICE_Settings_CodexHideLocked>
+  <ICE_Settings_CodexHideLockedDesc>Los artículos del Codex sobre edificios y recetas que tu colonia aún no investigó quedan ocultos, sin spoilers. Desactívalo para leerlo todo. La misma casilla está en la ventana del Codex.</ICE_Settings_CodexHideLockedDesc>
+  <ICE_Codex_Spoiler>Easter egg</ICE_Codex_Spoiler>
+  <ICE_Codex_SpoilerWarn>Aquí vive un easter egg. Leerlo ahora arruina la sorpresa: mejor descubrirlo en el juego.</ICE_Codex_SpoilerWarn>
+  <ICE_Codex_Reveal>Mostrar de todos modos</ICE_Codex_Reveal>
+  <ICE_Codex_SpoilerHide>Easter egg. Haz clic para ocultarlo otra vez.</ICE_Codex_SpoilerHide>
+  <ICE_Codex_Secret>Spoiler: haz clic para mostrar</ICE_Codex_Secret>
+  <ICE_Codex_Broken>Este artículo tiene un error (mod: {0}). El resto del códice funciona; detalles en el registro.</ICE_Codex_Broken>
+  <ICE_Codex_ArticleProblems>Este artículo tiene errores de marcado y se corrigió automáticamente. Autor de {0}: revisa {1} (el modo dev muestra la lista, detalles en el registro).</ICE_Codex_ArticleProblems>
+</LanguageData>

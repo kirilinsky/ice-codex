@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ICE_Codex_Search>Пошук…</ICE_Codex_Search>
+  <ICE_Codex_Empty>У кодексі поки нічого немає.</ICE_Codex_Empty>
+  <ICE_Codex_NoResults>Нічого не знайдено.</ICE_Codex_NoResults>
+  <ICE_Codex_Back>◀ Назад</ICE_Codex_Back>
+  <ICE_Codex_SeeAlso>Дивись також</ICE_Codex_SeeAlso>
+  <ICE_Codex_OpenArticle>Клік: відкрити «{0}»</ICE_Codex_OpenArticle>
+  <ICE_Codex_HideLocked>Сховати недосліджене</ICE_Codex_HideLocked>
+  <ICE_Codex_HiddenTip>Статей приховано до дослідження: {0}. Зніми галку, щоб читати все.</ICE_Codex_HiddenTip>
+  <ICE_Codex_TooMany>Показано лише перші {0}.</ICE_Codex_TooMany>
+  <ICE_Codex_More>Ще: звідки береться, куди йде</ICE_Codex_More>
+  <ICE_Codex_MadeAt>Роблять на</ICE_Codex_MadeAt>
+  <ICE_Codex_UsedIn>Іде в</ICE_Codex_UsedIn>
+  <ICE_Codex_Dried>Сушіння і соління</ICE_Codex_Dried>
+  <ICE_Codex_GrowsOn>Збирають з</ICE_Codex_GrowsOn>
+  <ICE_Codex_Gives>Урожай</ICE_Codex_Gives>
+  <ICE_Codex_Research>Дослідження</ICE_Codex_Research>
+  <ICE_Codex_BuiltFrom>Будується з</ICE_Codex_BuiltFrom>
+  <ICE_Codex_MoreRows>і ще {0}</ICE_Codex_MoreRows>
+  <ICE_Codex_Days>днів: {0}</ICE_Codex_Days>
+  <ICE_Settings_CodexHeader>Codex</ICE_Settings_CodexHeader>
+  <ICE_Settings_CodexHideLocked>Приховувати недосліджене</ICE_Settings_CodexHideLocked>
+  <ICE_Settings_CodexHideLockedDesc>Статті Codex про будівлі й рецепти, яких колонія ще не дослідила, приховані — без спойлерів. Вимкни, щоб читати все. Та сама галка є у вікні Codex.</ICE_Settings_CodexHideLockedDesc>
+  <ICE_Codex_Spoiler>Пасхалка</ICE_Codex_Spoiler>
+  <ICE_Codex_SpoilerWarn>Тут живе пасхалка. Прочитаєш зараз — зіпсуєш сюрприз: краще зустріти її в грі.</ICE_Codex_SpoilerWarn>
+  <ICE_Codex_Reveal>Все одно показати</ICE_Codex_Reveal>
+  <ICE_Codex_SpoilerHide>Пасхалка. Натисни, щоб знову сховати.</ICE_Codex_SpoilerHide>
+  <ICE_Codex_Secret>Спойлер: натисни, щоб показати</ICE_Codex_Secret>
+  <ICE_Codex_Broken>У цій статті помилка (мод: {0}). Решта кодексу працює, подробиці в лозі.</ICE_Codex_Broken>
+  <ICE_Codex_ArticleProblems>У розмітці цієї статті помилки, її виправлено автоматично. Автору {0}: перевір {1} (у режимі розробника список, подробиці в лозі).</ICE_Codex_ArticleProblems>
+</LanguageData>

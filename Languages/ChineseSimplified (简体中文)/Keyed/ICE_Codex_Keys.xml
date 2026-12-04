@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ICE_Codex_Search>搜索…</ICE_Codex_Search>
+  <ICE_Codex_Empty>图鉴里还没有内容。</ICE_Codex_Empty>
+  <ICE_Codex_NoResults>没有找到。</ICE_Codex_NoResults>
+  <ICE_Codex_Back>◀ 返回</ICE_Codex_Back>
+  <ICE_Codex_SeeAlso>另见</ICE_Codex_SeeAlso>
+  <ICE_Codex_OpenArticle>点击：打开“{0}”</ICE_Codex_OpenArticle>
+  <ICE_Codex_HideLocked>隐藏未研究的</ICE_Codex_HideLocked>
+  <ICE_Codex_HiddenTip>有 {0} 篇文章在殖民地研究前隐藏。取消勾选即可全部查看。</ICE_Codex_HiddenTip>
+  <ICE_Codex_TooMany>只显示前 {0} 条。</ICE_Codex_TooMany>
+  <ICE_Codex_More>更多：从哪来，到哪去</ICE_Codex_More>
+  <ICE_Codex_MadeAt>制作于</ICE_Codex_MadeAt>
+  <ICE_Codex_UsedIn>用于</ICE_Codex_UsedIn>
+  <ICE_Codex_Dried>晾晒与腌制</ICE_Codex_Dried>
+  <ICE_Codex_GrowsOn>采收自</ICE_Codex_GrowsOn>
+  <ICE_Codex_Gives>收获</ICE_Codex_Gives>
+  <ICE_Codex_Research>研究</ICE_Codex_Research>
+  <ICE_Codex_BuiltFrom>建造材料</ICE_Codex_BuiltFrom>
+  <ICE_Codex_MoreRows>另有 {0} 项</ICE_Codex_MoreRows>
+  <ICE_Codex_Days>{0} 天</ICE_Codex_Days>
+  <ICE_Settings_CodexHeader>Codex</ICE_Settings_CodexHeader>
+  <ICE_Settings_CodexHideLocked>隐藏尚未研究的内容</ICE_Settings_CodexHideLocked>
+  <ICE_Settings_CodexHideLockedDesc>殖民地尚未研究的建筑和配方的 Codex 文章会隐藏，避免剧透。关闭即可全部查看。Codex 窗口里也有同一个勾选框。</ICE_Settings_CodexHideLockedDesc>
+  <ICE_Codex_Spoiler>彩蛋</ICE_Codex_Spoiler>
+  <ICE_Codex_SpoilerWarn>这里藏着一个彩蛋。现在读会破坏惊喜，最好在游戏里亲自遇见它。</ICE_Codex_SpoilerWarn>
+  <ICE_Codex_Reveal>仍然显示</ICE_Codex_Reveal>
+  <ICE_Codex_SpoilerHide>彩蛋。点击再次隐藏。</ICE_Codex_SpoilerHide>
+  <ICE_Codex_Secret>剧透：点击显示</ICE_Codex_Secret>
+  <ICE_Codex_Broken>此条目有错误（模组：{0}）。图鉴其余部分正常，详情见日志。</ICE_Codex_Broken>
+  <ICE_Codex_ArticleProblems>此条目的标记有问题，已自动修正。{0} 的作者：请检查 {1}（开发者模式显示列表，详情见日志）。</ICE_Codex_ArticleProblems>
+</LanguageData>

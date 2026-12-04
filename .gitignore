@@ -1,0 +1,5 @@
+Source/obj/
+Source/bin/
+*.user
+.DS_Store
+Assets.zip*
