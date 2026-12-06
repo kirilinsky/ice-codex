@@ -21,7 +21,7 @@
   <ICE_Codex_Days>dni: {0}</ICE_Codex_Days>
   <ICE_Settings_CodexHeader>Codex</ICE_Settings_CodexHeader>
   <ICE_Settings_CodexHideLocked>Ukrywaj to, czego jeszcze nie zbadano</ICE_Settings_CodexHideLocked>
-  <ICE_Settings_CodexHideLockedDesc>Artykuły Codex o budynkach i przepisach, których kolonia jeszcze nie zbadała, są ukryte – bez spoilerów. Wyłącz, by czytać wszystko. Ten sam znacznik jest w oknie Codex.</ICE_Settings_CodexHideLockedDesc>
+  <ICE_Settings_CodexHideLockedDesc>Artykuły Codex o budynkach i przepisach, których kolonia jeszcze nie zbadała, są ukryte, bez spoilerów. Wyłącz, by czytać wszystko. Ten sam znacznik jest w oknie Codex.</ICE_Settings_CodexHideLockedDesc>
   <ICE_Codex_Spoiler>Easter egg</ICE_Codex_Spoiler>
   <ICE_Codex_SpoilerWarn>Mieszka tu easter egg. Przeczytasz teraz, zepsujesz niespodziankę: lepiej spotkać go w grze.</ICE_Codex_SpoilerWarn>
   <ICE_Codex_Reveal>Pokaż mimo to</ICE_Codex_Reveal>

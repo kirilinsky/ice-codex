@@ -21,7 +21,7 @@
   <ICE_Codex_Days>{0} Tage</ICE_Codex_Days>
   <ICE_Settings_CodexHeader>Codex</ICE_Settings_CodexHeader>
   <ICE_Settings_CodexHideLocked>Noch nicht Erforschtes ausblenden</ICE_Settings_CodexHideLocked>
-  <ICE_Settings_CodexHideLockedDesc>Codex-Artikel über Gebäude und Rezepte, die deine Kolonie noch nicht erforscht hat, bleiben verborgen – keine Spoiler. Ausschalten, um alles zu lesen. Derselbe Haken ist im Codex-Fenster.</ICE_Settings_CodexHideLockedDesc>
+  <ICE_Settings_CodexHideLockedDesc>Codex-Artikel über Gebäude und Rezepte, die deine Kolonie noch nicht erforscht hat, bleiben verborgen, keine Spoiler. Ausschalten, um alles zu lesen. Derselbe Haken ist im Codex-Fenster.</ICE_Settings_CodexHideLockedDesc>
   <ICE_Codex_Spoiler>Easter Egg</ICE_Codex_Spoiler>
   <ICE_Codex_SpoilerWarn>Hier wohnt ein Easter Egg. Wer jetzt liest, verdirbt die Überraschung: besser im Spiel entdecken.</ICE_Codex_SpoilerWarn>
   <ICE_Codex_Reveal>Trotzdem zeigen</ICE_Codex_Reveal>

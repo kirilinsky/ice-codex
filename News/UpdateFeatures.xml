@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <HugsLib.UpdateFeatureDef>
-    <defName>ICE_News_codex_1_0_1</defName>
+    <defName>ICE_News_codex_1_0_2</defName>
     <modNameReadable>ICE: Codex</modNameReadable>
-    <assemblyVersion>1.0.1</assemblyVersion>
+    <assemblyVersion>1.0.2</assemblyVersion>
     <linkUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=3850494293</linkUrl>
-    <content>&lt;b&gt;Fixed&lt;/b&gt;
-• Icons on the articles come back after a save reload or a language change (no restart needed).</content>
+    <content>• Article texts: cleaner punctuation</content>
   </HugsLib.UpdateFeatureDef>
 </Defs>

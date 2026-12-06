@@ -21,9 +21,9 @@
   <ICE_Codex_Days>днів: {0}</ICE_Codex_Days>
   <ICE_Settings_CodexHeader>Codex</ICE_Settings_CodexHeader>
   <ICE_Settings_CodexHideLocked>Приховувати недосліджене</ICE_Settings_CodexHideLocked>
-  <ICE_Settings_CodexHideLockedDesc>Статті Codex про будівлі й рецепти, яких колонія ще не дослідила, приховані — без спойлерів. Вимкни, щоб читати все. Та сама галка є у вікні Codex.</ICE_Settings_CodexHideLockedDesc>
+  <ICE_Settings_CodexHideLockedDesc>Статті Codex про будівлі й рецепти, яких колонія ще не дослідила, приховані, без спойлерів. Вимкни, щоб читати все. Та сама галка є у вікні Codex.</ICE_Settings_CodexHideLockedDesc>
   <ICE_Codex_Spoiler>Пасхалка</ICE_Codex_Spoiler>
-  <ICE_Codex_SpoilerWarn>Тут живе пасхалка. Прочитаєш зараз — зіпсуєш сюрприз: краще зустріти її в грі.</ICE_Codex_SpoilerWarn>
+  <ICE_Codex_SpoilerWarn>Тут живе пасхалка. Прочитаєш зараз, зіпсуєш сюрприз: краще зустріти її в грі.</ICE_Codex_SpoilerWarn>
   <ICE_Codex_Reveal>Все одно показати</ICE_Codex_Reveal>
   <ICE_Codex_SpoilerHide>Пасхалка. Натисни, щоб знову сховати.</ICE_Codex_SpoilerHide>
   <ICE_Codex_Secret>Спойлер: натисни, щоб показати</ICE_Codex_Secret>
