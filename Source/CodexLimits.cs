@@ -4,15 +4,15 @@ using Verse;
 
 namespace ICE;
 
-// Limits for articles from any mod, so a broken or malicious article can't break the whole Codex.
-// runs once per article after ResolveReferences: null entries (wrong defNames) get removed, things that cost
-// something every frame get capped. each cut goes to ConfigErrors with the article defName
-// drawing code also catches exceptions per article (MainTabWindow_Codex.DrawCardArea / Build), so a broken article only
-// shows an error line and the rest keeps working
+// Guard rails for articles from any mod.
+// Run once per article after cross-references (CodexCardDef.ResolveReferences): null entries (wrong defNames) are dropped, sizes
+// that would cost something every frame are capped. Every cut is reported through ConfigErrors with the article's defName.
+// The drawing code also catches exceptions per article (MainTabWindow_Codex.DrawCardArea / Build), so one broken article shows
+// a "this article has an error" line and the rest of the Codex keeps working.
 public static class CodexLimits
 {
-	// shown on the article page (MainTabWindow_Codex.DrawProblems): warning for everyone, full list only in dev mode
-	public const int Text = 3000;        // max chars in one text field
+	// Shown on the article's page (MainTabWindow_Codex.DrawProblems): a warning for everyone, the list itself in dev mode.
+	public const int Text = 3000;        // characters in one text field
 	public const int Steps = 12;
 	public const int ThingsPerStep = 8;
 	public const int Points = 40;
@@ -50,7 +50,7 @@ public static class CodexLimits
 		}
 	}
 
-	// rich text <size=...> can make one line huge, so we drop it. color / bold are fine
+	// Unity rich text <size=…> could blow one line up to fill the window: dropped (colour / bold stay allowed).
 	private static readonly Regex SizeTag = new Regex(@"</?size(=[^>]*)?>", RegexOptions.IgnoreCase);
 
 	private static string Cut(string s, string field, List<string> problems, int max = Text)

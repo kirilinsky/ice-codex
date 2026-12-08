@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <HugsLib.UpdateFeatureDef>
-    <defName>ICE_News_codex_1_0_2</defName>
+    <defName>ICE_News_codex_1_0_3</defName>
     <modNameReadable>ICE: Codex</modNameReadable>
-    <assemblyVersion>1.0.2</assemblyVersion>
+    <assemblyVersion>1.0.3</assemblyVersion>
     <linkUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=3850494293</linkUrl>
-    <content>• Article texts: cleaner punctuation</content>
+    <content>&lt;b&gt;Changed&lt;/b&gt;
+• Contents are a short list now, not a deep tree: folders open one at a time, subfolders are captions inside them, the folder of the open article opens by itself|&lt;b&gt;Added&lt;/b&gt;
+• A button to fold every folder at once
+• Japanese translation</content>
   </HugsLib.UpdateFeatureDef>
 </Defs>

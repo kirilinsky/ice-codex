@@ -9,10 +9,8 @@
     <order>95</order>
     <validWithoutMap>true</validWithoutMap>
     <iconPath>UI/Buttons/MainButtons/ICE_Codex</iconPath>
-    <minimized>true</minimized> 
-    <modExtensions>
-      <li Class="ICE.CodexWindowExtension"> 
-        <windowSize>(1180,760)</windowSize>
+    <minimized>true</minimized>    <modExtensions>
+      <li Class="ICE.CodexWindowExtension">        <windowSize>(1180,760)</windowSize>
         <listWidth>290</listWidth>
       </li>
     </modExtensions>

@@ -19,7 +19,6 @@
   <ICE_Codex_BuiltFrom>Будується з</ICE_Codex_BuiltFrom>
   <ICE_Codex_MoreRows>і ще {0}</ICE_Codex_MoreRows>
   <ICE_Codex_Days>днів: {0}</ICE_Codex_Days>
-  <ICE_Settings_CodexHeader>Codex</ICE_Settings_CodexHeader>
   <ICE_Settings_CodexHideLocked>Приховувати недосліджене</ICE_Settings_CodexHideLocked>
   <ICE_Settings_CodexHideLockedDesc>Статті Codex про будівлі й рецепти, яких колонія ще не дослідила, приховані, без спойлерів. Вимкни, щоб читати все. Та сама галка є у вікні Codex.</ICE_Settings_CodexHideLockedDesc>
   <ICE_Codex_Spoiler>Пасхалка</ICE_Codex_Spoiler>
@@ -29,4 +28,5 @@
   <ICE_Codex_Secret>Спойлер: натисни, щоб показати</ICE_Codex_Secret>
   <ICE_Codex_Broken>У цій статті помилка (мод: {0}). Решта кодексу працює, подробиці в лозі.</ICE_Codex_Broken>
   <ICE_Codex_ArticleProblems>У розмітці цієї статті помилки, її виправлено автоматично. Автору {0}: перевір {1} (у режимі розробника список, подробиці в лозі).</ICE_Codex_ArticleProblems>
+  <ICE_Codex_CollapseAll>Згорнути все</ICE_Codex_CollapseAll>
 </LanguageData>

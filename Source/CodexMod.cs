@@ -5,13 +5,12 @@ using Verse;
 
 namespace ICE;
 
-// ICE: Codex (kir.ice.codex). standalone mod, but ICE: Core also ships a copy and loads it only when this one is not active.
-// same assembly name (ICECodex.dll) in both, so the XML of other mods works with either copy
+// ICE: Codex: its own mod. One assembly name, ICECodex.dll: whichever copy loads, the XML of every mod (ICE.CodexCardDef …) works.
 public class CodexSettings : ModSettings
 {
-	public bool codexHideLocked = true;                      // hide articles the colony hasn't researched yet
-	public List<string> codexOpen = new List<string>();      // mods / folders the player opened, everything else stays folded
-	public List<string> codexRevealed = new List<string>();  // spoiler articles the player already revealed
+	public bool codexHideLocked = true;                      // hide articles about what the colony has not researched
+	public List<string> codexOpen = new List<string>();      // contents: mods / folders the player opened; the rest is folded
+	public List<string> codexRevealed = new List<string>();  // easter-egg articles (spoiler) the player chose to read
 
 	public override void ExposeData()
 	{
@@ -47,8 +46,8 @@ public class CodexMod : Mod
 	}
 }
 
-// one row of the auto "More" block. section = translation key (or plain text) for the section title, groups = icon groups
-// drawn left to right with an arrow between them, label = text after the icons.
+// One row of the automatic "More" block. section = a translation key (or any text) used as the section title; groups = icon groups
+// drawn left to right with an arrow between two groups; label = the text after the icons.
 public class CodexAutoRow
 {
 	public string section;
@@ -56,9 +55,9 @@ public class CodexAutoRow
 	public string label;
 }
 
-// C# API for other mods: add rows to the auto block of any thing's article
+// API for other mods (C#): add rows to the automatic block of any thing's article.
 //   CodexAuto.Register(t => t == MyDefOf.Cider ? new[] { new CodexAutoRow { section = "MyMod_Codex_Aged", label = "…" } } : null);
-// called once per thing, when its article is opened the first time. return null or empty for no rows
+// Called once per thing when its article is first opened; return null or nothing for "no rows".
 public static class CodexAuto
 {
 	internal static readonly List<Func<ThingDef, IEnumerable<CodexAutoRow>>> Providers = new List<Func<ThingDef, IEnumerable<CodexAutoRow>>>();

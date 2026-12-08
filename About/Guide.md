@@ -1,4 +1,4 @@
-# ICE: Codex — the guide for mod authors
+# ICE: Codex: the guide for mod authors
 
 **Give your mod a manual.** ICE: Codex is the picture guide behind the "Codex" button in the bottom bar. Any mod can add its own
 chapter to it in plain XML: folders, articles, item pictures, arrow chains, recipes, tabs, tables, spoilers. No C#, no dependency,
@@ -10,7 +10,7 @@ C# API (part D), rules and troubleshooting (part E).
 The Codex is **ICE: Codex** (`kir.ice.codex`): one mod, no requirements, works with any mod list.
 
 The example used everywhere: **AnyMod**, a tiny mod with berry cider (`AnyMod_BerryCider`), a cider press (`AnyMod_CiderPress`) and a
-recipe (`AnyMod_MakeCider`). **It ships with this mod: `About/Example/AnyMod`** — a complete working mod with one article per Codex
+recipe (`AnyMod_MakeCider`). **It ships with this mod: `About/Example/AnyMod`**, a complete working mod with one article per Codex
 feature, comments on every line and a German translation. Fastest start: copy that folder into your `Mods`, play with it, then take
 its `Codex/` folder and `LoadFolders.xml` into your own mod and rename `AnyMod` to your prefix.
 
@@ -43,7 +43,7 @@ AnyMod/
     Textures/UI/AnyMod/…          ← only if you add your own icons / pictures
 ```
 
-## 2. LoadFolders.xml — the no-dependency trick
+## 2. LoadFolders.xml: the no-dependency trick
 
 ```xml
 <loadFolders>
@@ -86,12 +86,14 @@ Folders:
   <defName>AnyMod_Codex_Secrets</defName>
   <label>Secrets</label>
   <glyph>Rare</glyph>
-  <parent>AnyMod_Codex_Drinks</parent>    <!-- a subfolder, any depth -->
+  <parent>AnyMod_Codex_Drinks</parent>    <!-- a subfolder: a caption inside Drinks -->
 </ICE.CodexFolderDef>
 ```
 
-In the game: the contents tree on the left: **AnyMod** (your mod icon) → Drinks → Secrets, all folded the first time; what the
-player opens stays open. No folder at all? Articles sit right under your mod.
+In the game: the contents on the left are a short list, never a deep tree. **AnyMod** (your mod icon) is a heading, Drinks is a
+row under it, a click opens it and shows its articles. A subfolder (Secrets) does not fold: it is a small caption inside Drinks
+with its articles under it, however deep you nest. One folder is open at a time, and the folder of the article on the page opens
+by itself. A folder with a single article is shown as that article. No folder at all? Articles sit right under your mod.
 
 
 ## 4. The smallest article
@@ -107,11 +109,11 @@ player opens stays open. No folder at all? Articles sit right under your mod.
 </ICE.CodexCardDef>
 ```
 
-In the game: the paper page — big cider icon, the title, the text. Under it, folded, **"More"**: made at the cider press, research
-Brewing — the Codex read that from your RecipeDef / ThingDef, you wrote nothing.
+In the game: the paper page: big cider icon, the title, the text. Under it, folded, **"More"**: made at the cider press, research
+Brewing. The Codex read that from your RecipeDef / ThingDef, you wrote nothing.
 
 
-## 5. A chain with arrows — `<steps>`
+## 5. A chain with arrows: `<steps>`
 
 ```xml
 <ICE.CodexCardDef>
@@ -146,7 +148,7 @@ Brewing — the Codex read that from your RecipeDef / ThingDef, you wrote nothin
 In the game: three big tiles joined by arrows, "×10" / "×5" on the tiles, the press under the first arrow. Wraps on a narrow window.
 
 
-## 6. Facts with pictures — `<points>`
+## 6. Facts with pictures: `<points>`
 
 ```xml
 <ICE.CodexCardDef>
@@ -188,7 +190,7 @@ the tick "Hide not researched" and can untick it (also in Mod settings → ICE: 
 an article without some other mod.
 
 
-## 8. Links — `<seeAlso>`, item icons
+## 8. Links: `<seeAlso>`, item icons
 
 ```xml
 <ICE.CodexCardDef>
@@ -208,12 +210,12 @@ an article without some other mod.
 </ICE.CodexCardDef>
 ```
 
-In the game: "See also" chips at the bottom. Links work **both ways**: "Berry cider" now shows "Cider press" too — even when the
+In the game: "See also" chips at the bottom. Links work **both ways**: "Berry cider" now shows "Cider press" too, even when the
 link comes from another mod's chapter. Every item icon anywhere in the Codex opens that item's article (blue frame on hover;
 `<about><li>ThingDef</li></about>` makes more items point to an article).
 
 
-## 9. Tabs — `<tabs>`
+## 9. Tabs: `<tabs>`
 
 ```xml
 <ICE.CodexCardDef>
@@ -239,7 +241,7 @@ link comes from another mod's chapter. Every item icon anywhere in the Codex ope
 A tab takes everything an article takes: text, image, steps, points, recipe, tip, table, secret.
 
 
-## 10. Tables — `<table>`
+## 10. Tables: `<table>`
 
 ```xml
 <ICE.CodexCardDef>
@@ -276,7 +278,7 @@ A tab takes everything an article takes: text, image, steps, points, recipe, tip
 Numbers sort as numbers. Columns size themselves; a wide table wraps its text.
 
 
-## 11. Spoilers — `<spoiler>`, `<secret>`
+## 11. Spoilers: `<spoiler>`, `<secret>`
 
 ```xml
 <ICE.CodexCardDef>
@@ -299,7 +301,9 @@ anyway". The choice is remembered; the ★ by the title hides it again. A `<secr
 ## 12. Icons: 109 glyphs, or your own
 
 `<glyph>Name</glyph>` works in folders, articles, points and table cells. All names: part C. Your own: `<glyph>UI/AnyMod/MyIcon</glyph>`
-(any path with "/") → `Codex/Textures/UI/AnyMod/MyIcon.png`, **pure white on transparent**, 64–128 px square: the Codex tints it.
+A coloured texture of your own (not a white glyph): put "!" before its path, e.g. `<glyph>!UI/Icons/MyIcon</glyph>`, and it is drawn untinted.
+
+(any path with "/") → `Codex/Textures/UI/AnyMod/MyIcon.png`, **pure white on transparent**, 64-128 px square: the Codex tints it.
 A big picture in an article: `<image>UI/AnyMod/Cellar</image>` → `Codex/Textures/UI/AnyMod/Cellar.png`, any colours, drawn as is,
 never wider than the page.
 
@@ -335,14 +339,14 @@ Every text field (marked **T**) is translatable through DefInjected (`defName.fi
 
 | Field | Type | Default | What it does |
 |---|---|---|---|
-| `defName` | string | — | unique, prefix it with your mod (`AnyMod_Codex_…`) |
-| `label` **T** | string | — | the name in the contents |
+| `defName` | string | - | unique, prefix it with your mod (`AnyMod_Codex_…`) |
+| `label` **T** | string | - | the name in the contents |
 | `icon` **D** | ThingDef | none | an item icon in front of the name |
 | `glyph` | glyph name / path | `Folder` | a Codex icon instead of `icon` |
 | `order` | int | 1000 | position among its siblings (folders and articles together); smaller = higher, ties by name |
-| `parent` **D** | CodexFolderDef | none | makes it a subfolder (any depth, up to 12); none = right under your mod |
+| `parent` **D** | CodexFolderDef | none | makes it a subfolder: shown as a caption inside its top folder (any depth, up to 12); none = right under your mod |
 
-The top level (your mod's chapter) is never written: it is made from the mod that owns the article — its name, its icon
+The top level (your mod's chapter) is never written: it is made from the mod that owns the article: its name, its icon
 (`About/ModIcon.png`), chapters sorted by load order. A folder of another mod can be used as `folder` / `parent`: your chapter then
 gets a folder with the same name and icon (articles always stay in the chapter of the mod they come from).
 
@@ -350,8 +354,8 @@ gets a folder with the same name and icon (articles always stay in the chapter o
 
 | Field | Type | Default | What it does |
 |---|---|---|---|
-| `defName` | string | — | unique |
-| `label` **T** | string | — | the line in the contents and the title |
+| `defName` | string | - | unique |
+| `label` **T** | string | - | the line in the contents and the title |
 | `folder` **D** | CodexFolderDef | none | where it sits; none = right under your mod |
 | `order` | int | 1000 | position in its folder |
 | `icon` **D** | ThingDef | none | small in the contents, big next to the title; this item's icons anywhere in the Codex open this article; turns on the automatic "More" block |
@@ -382,7 +386,7 @@ yet, is hidden the same way.
 
 | Field | Type | Default | What it does |
 |---|---|---|---|
-| `things` | list of items | — | the icons of this step: `<li>DefName</li>` or `<li><thing>DefName</thing><count>5</count></li>` ("×5" on the tile) |
+| `things` | list of items | - | the icons of this step: `<li>DefName</li>` or `<li><thing>DefName</thing><count>5</count></li>` ("×5" on the tile) |
 | `join` | `+` or `/` | `+` | between the icons: `+` all of them, `/` one of them |
 | `label` **T** | string | none | under the icons |
 | `arrow` **T** | string | none | on the arrow to the NEXT step (last step: no arrow) |
@@ -446,6 +450,7 @@ content (one cell at most 320 px wide when measuring); a table wider than the pa
 White icons the Codex tints itself. Use them by name in `<glyph>`. These names are **public API**: they are never renamed or removed;
 new ones get added. A name that does not exist draws nothing (no error). `Bullet` is drawn by code (a dot).
 
+<!-- glyphs:start (read by tools/glyph_board.py, keep the two-space indent) -->
 ```
   Arrows      ArrowRight ArrowDown ArrowLong ArrowSolid ArrowReturn Back
   Notes       Info Attention Tip Wip Rare Link End Plus Bullet
@@ -464,12 +469,13 @@ new ones get added. A name that does not exist draws nothing (no error). `Bullet
   World       Forest Mountain Sea Water Desert Cave Stones Ingots Space Planet Rocket Meteor
   Fight       Swords Helmet Target
 ```
+<!-- glyphs:end -->
 
-Your own icon: any glyph containing "/" is a texture path (`<glyph>UI/AnyMod/Barrel</glyph>`): pure white on transparent, 64–128 px.
+Your own icon: any glyph containing "/" is a texture path (`<glyph>UI/AnyMod/Barrel</glyph>`): pure white on transparent, 64-128 px.
 
 ---
 
-# Part D. C# (optional — most mods never need it)
+# Part D. C# (optional, most mods never need it)
 
 ## Add rows to the "More" block
 
@@ -531,7 +537,7 @@ Good for an "Open in Codex" gizmo or button.
 - **Minimum text, maximum pictures**: two lines of `text`, then points, chains, tabs, tables. Players open the Codex for an answer,
   not an essay.
 - One article = one question ("How do I make cider?", "Which berries?"). Tabs when the same question has a few sides.
-- Put easter eggs behind `<spoiler>` — let the players choose to be surprised.
+- Put easter eggs behind `<spoiler>`: let the players choose to be surprised.
 - Never patch or replace the Codex's own defs; add yours.
 
 ## Load order and compatibility

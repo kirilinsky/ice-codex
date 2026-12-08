@@ -19,7 +19,6 @@
   <ICE_Codex_BuiltFrom>Gebaut aus</ICE_Codex_BuiltFrom>
   <ICE_Codex_MoreRows>+{0} weitere</ICE_Codex_MoreRows>
   <ICE_Codex_Days>{0} Tage</ICE_Codex_Days>
-  <ICE_Settings_CodexHeader>Codex</ICE_Settings_CodexHeader>
   <ICE_Settings_CodexHideLocked>Noch nicht Erforschtes ausblenden</ICE_Settings_CodexHideLocked>
   <ICE_Settings_CodexHideLockedDesc>Codex-Artikel über Gebäude und Rezepte, die deine Kolonie noch nicht erforscht hat, bleiben verborgen, keine Spoiler. Ausschalten, um alles zu lesen. Derselbe Haken ist im Codex-Fenster.</ICE_Settings_CodexHideLockedDesc>
   <ICE_Codex_Spoiler>Easter Egg</ICE_Codex_Spoiler>
@@ -29,4 +28,5 @@
   <ICE_Codex_Secret>Spoiler: klicken zum Anzeigen</ICE_Codex_Secret>
   <ICE_Codex_Broken>Dieser Artikel hat einen Fehler (Mod: {0}). Der Rest des Kodex funktioniert; Details im Log.</ICE_Codex_Broken>
   <ICE_Codex_ArticleProblems>Dieser Artikel hat Fehler im Markup und wurde automatisch korrigiert. Autor von {0}: prüfe {1} (Dev-Modus zeigt die Liste, Details im Log).</ICE_Codex_ArticleProblems>
+  <ICE_Codex_CollapseAll>Alles einklappen</ICE_Codex_CollapseAll>
 </LanguageData>

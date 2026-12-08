@@ -19,7 +19,6 @@
   <ICE_Codex_BuiltFrom>재료</ICE_Codex_BuiltFrom>
   <ICE_Codex_MoreRows>외 {0}개</ICE_Codex_MoreRows>
   <ICE_Codex_Days>{0}일</ICE_Codex_Days>
-  <ICE_Settings_CodexHeader>Codex</ICE_Settings_CodexHeader>
   <ICE_Settings_CodexHideLocked>아직 연구하지 않은 것 숨기기</ICE_Settings_CodexHideLocked>
   <ICE_Settings_CodexHideLockedDesc>정착지가 아직 연구하지 않은 건물과 레시피에 관한 Codex 글은 숨겨집니다. 스포일러 없음. 끄면 모두 볼 수 있습니다. Codex 창에도 같은 체크가 있습니다.</ICE_Settings_CodexHideLockedDesc>
   <ICE_Codex_Spoiler>이스터 에그</ICE_Codex_Spoiler>
@@ -29,4 +28,5 @@
   <ICE_Codex_Secret>스포일러: 클릭하여 보기</ICE_Codex_Secret>
   <ICE_Codex_Broken>이 항목에 오류가 있습니다 (모드: {0}). 나머지 도감은 정상이며, 자세한 내용은 로그에 있습니다.</ICE_Codex_Broken>
   <ICE_Codex_ArticleProblems>이 항목의 마크업에 문제가 있어 자동으로 수정되었습니다. {0} 제작자: {1}을(를) 확인하세요 (개발자 모드에서 목록, 로그에 자세한 내용).</ICE_Codex_ArticleProblems>
+  <ICE_Codex_CollapseAll>모두 접기</ICE_Codex_CollapseAll>
 </LanguageData>

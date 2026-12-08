@@ -8,7 +8,7 @@ using Verse.Sound;
 
 namespace ICE;
 
-// window size and list width from XML (idea from WikiRim), a DefModExtension on the ICE_Codex MainButtonDef
+// Window size and contents width from XML: a DefModExtension on the ICE_Codex MainButtonDef.
 //   <modExtensions><li Class="ICE.CodexWindowExtension"><windowSize>(1180,760)</windowSize><listWidth>290</listWidth></li></modExtensions>
 public class CodexWindowExtension : DefModExtension
 {
@@ -16,12 +16,12 @@ public class CodexWindowExtension : DefModExtension
 	public float listWidth = 290f;
 }
 
-// Codex window, part 2 (ideas from WikiRim):
-// - "hide not researched" setting (on by default, also a checkbox in the window): buildings / recipes the colony hasn't
-//   researched are skipped. tree is rebuilt when research changes
-// - search also matches mod and folder names, max MaxHits rows
-// - auto "More" block under the article, folded: made at / used in / drying / harvest / research / built from,
-//   all read from defs. handwritten content always goes first
+// Part two of the Codex window:
+// - "hide not researched" (setting, default on; a tick in the window too): articles about buildings / recipes the colony has not
+//   researched are left out; the tree is rebuilt when the research changes.
+// - search also by mod / folder names, at most MaxHits rows.
+// - an automatic, folded "More" block under the hand-written article: made at / used in / drying / harvest / research / built from,
+//   read from the defs. Hand-written content always comes first.
 public partial class MainTabWindow_Codex
 {
 	private const int MaxHits = 200;
@@ -65,7 +65,7 @@ public partial class MainTabWindow_Codex
 
 	private static bool Shown(CodexCardDef c) => c.Visible && !Locked(c);
 
-	// changes when the setting is toggled or a project is done, then tree and auto lists get rebuilt
+	// Changes when the setting flips or a project is finished: then the tree and the auto lists are built again.
 	private static int ResearchStamp()
 	{
 		if (!HideLocked || !InGame)
@@ -86,7 +86,7 @@ public partial class MainTabWindow_Codex
 		}
 	}
 
-	// checkbox under the search field. returns height used (0 in main menu, nothing is locked there)
+	// The tick under the search field; height used (0 in the main menu, nothing is locked there).
 	private float DrawHideLockedToggle(Rect r)
 	{
 		if (!InGame || CodexMod.Settings == null)
@@ -126,7 +126,7 @@ public partial class MainTabWindow_Codex
 
 	private class AutoRow
 	{
-		public List<List<ThingDef>> groups = new List<List<ThingDef>>(); // icon groups, arrow between them
+		public List<List<ThingDef>> groups = new List<List<ThingDef>>(); // icon groups, an arrow between two groups
 		public string label;
 	}
 
@@ -206,7 +206,7 @@ public partial class MainTabWindow_Codex
 				Add(list, "ICE_Codex_UsedIn", row);
 			}
 		}
-		// rows from other mods (CodexAuto.Register), e.g. racks, barrels and jars from ICE: Core
+		// rows from other mods (API: CodexAuto.Register)
 		foreach (Func<ThingDef, IEnumerable<CodexAutoRow>> provider in CodexAuto.Providers)
 		{
 			IEnumerable<CodexAutoRow> rows;
@@ -233,7 +233,7 @@ public partial class MainTabWindow_Codex
 				Add(list, r.section, row);
 			}
 		}
-		// plants: harvested from / what the plant gives
+		// plants: where it is harvested from / what this plant gives
 		foreach (ThingDef p in DefDatabase<ThingDef>.AllDefsListForReading)
 			if (p.plant != null && p.plant.harvestedThingDef == t)
 				Add(list, "ICE_Codex_GrowsOn", new AutoRow { groups = { new List<ThingDef> { p } }, label = p.LabelCap });
@@ -243,7 +243,7 @@ public partial class MainTabWindow_Codex
 				groups = { new List<ThingDef> { t.plant.harvestedThingDef } },
 				label = t.plant.harvestedThingDef.LabelCap + " × " + t.plant.harvestYield.ToString("0.#")
 			});
-		// buildings: built from, research
+		// building: built from, research
 		if (t.designationCategory != null)
 		{
 			if (t.costList != null)
@@ -257,7 +257,7 @@ public partial class MainTabWindow_Codex
 			Add(list, "ICE_Codex_Research", new AutoRow { label = r.LabelCap + (InGame && r.IsFinished ? "  ✓" : "") });
 	}
 
-	// folded by default, handwritten article stays on top
+	// Folded by default; the hand-written article stays on top.
 	private float DrawAuto(Rect r, float y, CodexCardDef c)
 	{
 		if (c.icon == null)

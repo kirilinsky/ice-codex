@@ -19,7 +19,6 @@
   <ICE_Codex_BuiltFrom>Built from</ICE_Codex_BuiltFrom>
   <ICE_Codex_MoreRows>+{0} more</ICE_Codex_MoreRows>
   <ICE_Codex_Days>{0} days</ICE_Codex_Days>
-  <ICE_Settings_CodexHeader>Codex</ICE_Settings_CodexHeader>
   <ICE_Settings_CodexHideLocked>Hide what is not researched yet</ICE_Settings_CodexHideLocked>
   <ICE_Settings_CodexHideLockedDesc>Codex articles about buildings and recipes your colony has not researched stay hidden, so nothing is spoiled. Turn off to read everything. The same tick is in the Codex window.</ICE_Settings_CodexHideLockedDesc>
   <ICE_Codex_Spoiler>Easter egg</ICE_Codex_Spoiler>
@@ -29,4 +28,5 @@
   <ICE_Codex_Secret>Spoiler: click to show</ICE_Codex_Secret>
   <ICE_Codex_Broken>This article has an error (mod: {0}). The rest of the Codex works; the log has the details.</ICE_Codex_Broken>
   <ICE_Codex_ArticleProblems>This article has markup problems and was fixed automatically. Author of {0}: check {1} (dev mode shows the list, the log has details).</ICE_Codex_ArticleProblems>
+  <ICE_Codex_CollapseAll>Fold everything</ICE_Codex_CollapseAll>
 </LanguageData>

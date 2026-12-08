@@ -9,12 +9,12 @@ using Verse.Sound;
 
 namespace ICE;
 
-// ICE Codex: small wiki inside the game, something between a tutorial, an encyclopedia and grandma's recipe cards.
-// for players who don't know the recipes, chains, rare items, integrations and mechanics
-// Little text, lots of pictures. table of contents is always on the left, a folding tree:
-// mod (auto, from whose def the article is) -> folders (any depth) -> articles. right side shows one article ("card"). articles link
-// to each other with "see also" chips, and each item icon opens that item's article (or the vanilla info card).
-// all of it is XML, no C# needed:
+// ICE Codex: a small wiki inside the game — "between a tutorial, an encyclopedia,
+// notes and grandma's recipe cards", for players who do not know the recipes, chains, rare things, integrations and mechanics.
+// Minimum text, maximum pictures, nothing crammed. The TABLE OF CONTENTS is the base: always on the left, a tree that folds —
+// mod (automatic: whose def the article is) → folders of any depth → articles. On the right ONE article (a "card"). Articles link
+// to each other: "see also" chips, and every item icon opens the article about that item (or the game's info card).
+// Everything is XML, no C# (any mod):
 //
 //   <ICE.CodexFolderDef>
 //     <defName>MyMod_Codex_Drinks</defName>
@@ -62,11 +62,11 @@ namespace ICE;
 //     <requiresMod>some.package.id</requiresMod> <!-- optional: hidden without that mod -->
 //   </ICE.CodexCardDef>
 //
-// translation: DefInjected like any def - <defName>.label / .text / .tip / .steps.0.label / .steps.0.arrow
+// Translation: DefInjected, like any def — <defName>.label / .text / .tip / .steps.0.label / .steps.0.arrow.
 public class CodexFolderDef : Def
 {
 	public ThingDef icon;
-	public string glyph;   // no item icon: a Codex glyph by name - Folder (default), Recipe, Chain, Mechanics, Mods, Rare, Info, Attention, Tip, Link, Wip
+	public string glyph;   // no item icon: a Codex glyph by name — Folder (default), Recipe, Chain, Mechanics, Mods, Rare, Info, Attention, Tip, Link, Wip
 	public int order = 1000;
 	public CodexFolderDef parent;
 }
@@ -76,8 +76,8 @@ public class CodexCardDef : Def
 	public CodexFolderDef folder;
 	public int order = 1000;
 	public ThingDef icon;
-	public string glyph;          // no item icon: Codex glyph by name (see CodexFolderDef.glyph)
-	public string tipKind = "Tip"; // glyph for the note: Tip (bulb), Info, Attention, Wip
+	public string glyph;          // no item icon: a Codex glyph by name (see CodexFolderDef.glyph)
+	public string tipKind = "Tip"; // the glyph of the note: Tip (bulb), Info, Attention, Wip
 	public string image;
 	[MustTranslate] public string text;
 	public List<CodexStep> steps;
@@ -87,11 +87,11 @@ public class CodexCardDef : Def
 	public List<ThingDef> about;
 	public List<CodexCardDef> seeAlso;
 	public string requiresMod;
-	public List<ResearchProjectDef> research; // optional: hidden until these are researched ("hide not researched" setting)
-	public CodexTable table;      // wiki table (CodexTable.cs)
-	public List<CodexTab> tabs;   // tabs under the body, each tab has its own text / image / steps / points / recipe / tip
-	public bool spoiler;          // easter egg: masked in the contents, card asks before showing (CodexExtras.cs)
-	[MustTranslate] public string secret; // hidden line: dark box, click to read
+	public List<ResearchProjectDef> research; // optional: hidden until these are done (setting "hide not researched")
+	public CodexTable table;      // a wiki table (CodexTable.cs)
+	public List<CodexTab> tabs;   // wiki tabs under the body: each tab = its own text / image / steps / points / recipe / tip
+	public bool spoiler;          // an easter egg: masked in the contents, the card asks before showing (CodexExtras.cs)
+	[MustTranslate] public string secret; // a hidden line: a dark box, click to read
 
 	[Unsaved] private Texture2D tex;
 	[Unsaved] private bool texTried;
@@ -111,8 +111,8 @@ public class CodexCardDef : Def
 		}
 	}
 
-	// limits (a broken or malicious article must not break the Codex): after ResolveReferences remove
-	// null entries (wrong defName) and cap things that cost every frame. problems go to ConfigErrors (log, dev mode)
+	// Guard rails: after cross-references, drop
+	// null entries (a wrong defName), cap sizes that would cost every frame. Problems are listed by ConfigErrors (log, dev mode).
 	[Unsaved] private List<string> problems;
 
 	public List<string> Problems => problems;
@@ -152,7 +152,7 @@ public class CodexStep
 	public ThingDef at;
 }
 
-// one short fact with a picture, either a Codex glyph or an item icon.
+// One short fact with its picture: a Codex glyph or an item icon.
 public class CodexPoint
 {
 	public string glyph;
@@ -185,7 +185,7 @@ public class CodexItem
 	}
 }
 
-[StaticConstructorOnStartup] // Texture2D fields, loaded lazily on the main thread
+[StaticConstructorOnStartup] // Texture2D fields, made lazily on the main thread
 public partial class MainTabWindow_Codex : MainTabWindow
 {
 	private static readonly Color Paper = new Color(0.93f, 0.89f, 0.80f);
@@ -196,6 +196,8 @@ public partial class MainTabWindow_Codex : MainTabWindow
 	private static readonly Color Tile = new Color(1f, 0.98f, 0.92f);
 	private static readonly Color Note = new Color(0.98f, 0.90f, 0.55f);
 	private static readonly Color LinkColor = new Color(0.16f, 0.36f, 0.62f);
+
+	private static Texture2D CollapseAllTex; // four arrows pointing in
 
 	private static float TreeW => WindowExt?.listWidth ?? 290f;
 	private const float RowH = 30f;
@@ -214,28 +216,30 @@ public partial class MainTabWindow_Codex : MainTabWindow
 		public ThingDef icon;
 		public string glyph;
 		public int order;
-		public CodexCardDef card;     // leaf
+		public CodexCardDef card;     // a leaf
 		public List<Node> kids = new List<Node>();
-		public int leafCount = -1;    // cached count of articles inside (for the folded label)
+		public int leafCount = -1;    // cached: articles inside (folded label)
 	}
 
 	private static List<Node> roots;
 	private static Dictionary<ThingDef, CodexCardDef> aboutThing;
-	private static Dictionary<CodexCardDef, List<CodexCardDef>> links; // seeAlso + cards that list this one in theirs
+	private static Dictionary<CodexCardDef, List<CodexCardDef>> links; // seeAlso + the cards that name this one in theirs
 	private static Texture2D tri;
 
-	// Codex glyphs: white shapes, tinted in code. Textures/UI/Codex/ICE_Codex_<name>
+	// The Codex glyph set: white shapes, tinted here. Textures/UI/Codex/ICE_Codex_<name>.
 	private static readonly Dictionary<string, Texture2D> glyphs = new Dictionary<string, Texture2D>();
 
 	private static Texture2D Glyph(string name)
 	{
 		if (name.NullOrEmpty())
 			return null;
-		// unity drops textures on reload / language change. a destroyed one reads as null, so we load it again
+		// Unity drops textures on a reload / language change; a destroyed one reads as null, so fetch it again.
 		if (!glyphs.TryGetValue(name, out Texture2D t) || t == null)
 		{
-			// name with "/" is a texture path (to reuse white UI icons, e.g. UI/Icons/Scales/ICE_ScaleSweetness)
-			t = ContentFinder<Texture2D>.Get(name.Contains("/") ? name : "UI/Codex/ICE_Codex_" + name, reportFailure: false);
+			// A name with "/" is a texture path.
+			// "!" in front = a coloured texture drawn as it is, not tinted
+			string path = name.TrimStart('!');
+			t = ContentFinder<Texture2D>.Get(path.Contains("/") ? path : "UI/Codex/ICE_Codex_" + path, reportFailure: false);
 			glyphs[name] = t;
 		}
 		return t;
@@ -246,7 +250,7 @@ public partial class MainTabWindow_Codex : MainTabWindow
 		Texture2D t = Glyph(name);
 		if (t == null)
 			return;
-		GUI.color = color;
+		GUI.color = name[0] == '!' ? Color.white : color;
 		GUI.DrawTexture(r, t);
 		GUI.color = Color.white;
 	}
@@ -257,7 +261,7 @@ public partial class MainTabWindow_Codex : MainTabWindow
 	private Vector2 treeScroll, cardScroll;
 	private float treeHeight = 100f, cardHeight = 100f;
 
-	// folders the player opened. first time everything is folded, opened ones stay open
+	// Folders the player opened.
 	private static HashSet<string> Opened
 	{
 		get
@@ -287,7 +291,7 @@ public partial class MainTabWindow_Codex : MainTabWindow
 		doCloseX = true;
 	}
 
-	// centered on screen, not above the bottom bar like other main tabs
+	// Centred on the screen, not anchored above the bottom bar like other main tabs.
 	protected override void SetInitialSizeAndPosition()
 	{
 		base.SetInitialSizeAndPosition();
@@ -323,10 +327,11 @@ public partial class MainTabWindow_Codex : MainTabWindow
 		autoCache.Clear();
 		glyphs.Clear();
 		current = null;
+		revealedFor = null;
 		history.Clear();
 	}
 
-	// mod -> folders -> cards, each level sorted by order then label. empty folders are removed
+	// mod → folders → cards (drawn as a flat source list, see DrawMod), every level sorted by order then label; empty folders dropped.
 	private static void Build()
 	{
 		if (roots != null)
@@ -386,7 +391,7 @@ public partial class MainTabWindow_Codex : MainTabWindow
 			if (c.seeAlso != null)
 				foreach (CodexCardDef t in c.seeAlso)
 					Link(c, t);
-		// backlinks, after the card's own links (so its own order goes first)
+		// the way back, after every card's own links (so its own order comes first)
 		foreach (CodexCardDef c in DefDatabase<CodexCardDef>.AllDefsListForReading)
 			if (c.seeAlso != null)
 				foreach (CodexCardDef t in c.seeAlso)
@@ -408,7 +413,7 @@ public partial class MainTabWindow_Codex : MainTabWindow
 
 	private static void Sort(List<Node> list, bool top = false)
 	{
-		// folders and cards of one level together, sorted by order. mods sorted by load order
+		// folders and cards of one level together, by order; the mods by load order
 		list.Sort((a, b) => a.order != b.order ? a.order.CompareTo(b.order) : string.Compare(a.label, b.label, StringComparison.CurrentCulture));
 		foreach (Node n in list)
 			Sort(n.kids);
@@ -439,7 +444,7 @@ public partial class MainTabWindow_Codex : MainTabWindow
 		SoundDefOf.PageChange.PlayOneShotOnCamera();
 	}
 
-	// opens the Codex on the article for a thing (for "Open in Codex" links). false = no article for it
+	// Opens the Codex on the article about a thing (for "Open in Codex" links from elsewhere); false = no such article.
 	public static bool OpenFor(ThingDef thing)
 	{
 		Build();
@@ -480,7 +485,16 @@ public partial class MainTabWindow_Codex : MainTabWindow
 	private void DrawTree(Rect rect)
 	{
 		Text.Font = GameFont.Small;
-		Rect field = new Rect(rect.x, rect.y, rect.width - 34f, 28f);
+		Rect field = new Rect(rect.x, rect.y, rect.width - 64f, 28f);
+		// fold every folder at once
+		Rect fold = new Rect(rect.xMax - 26f, rect.y + 2f, 24f, 24f);
+		TooltipHandler.TipRegion(fold, "ICE_Codex_CollapseAll".Translate());
+		if (Widgets.ButtonImage(fold, CollapseAllTex ??= ContentFinder<Texture2D>.Get("UI/Buttons/ICE_Codex_CollapseAll", reportFailure: false) ?? TexButton.Collapse))
+		{
+			Opened.Clear();
+			revealedFor = current;
+			SoundDefOf.TabClose.PlayOneShotOnCamera();
+		}
 		search = Widgets.TextField(field, search ?? "");
 		if (search.Length == 0)
 		{
@@ -508,7 +522,7 @@ public partial class MainTabWindow_Codex : MainTabWindow
 			}
 			else if (!search.NullOrEmpty())
 			{
-				// matches article name or mod / folder name (idea from WikiRim), first 200 only
+				// matches the article's name, or its mod / folder names, first 200 only
 				int found = 0;
 				foreach ((Node n, string path) in LeavesWithPath(roots, ""))
 				{
@@ -534,8 +548,9 @@ public partial class MainTabWindow_Codex : MainTabWindow
 			}
 			else
 			{
+				Reveal();
 				foreach (Node n in roots)
-					DrawBranch(n, view.width, ref y, 0);
+					DrawMod(n, view.width, ref y);
 			}
 		}
 		finally
@@ -558,18 +573,98 @@ public partial class MainTabWindow_Codex : MainTabWindow
 		}
 	}
 
-	private void DrawBranch(Node n, float width, ref float y, int depth)
+	// The sidebar is a source list, never a deep tree:
+	//   mod = a section header · folder = a row · its articles one step in. That is all the indent there ever is.
+	//   Subfolders of any depth do not fold: they are small captions inside the open folder.
+	//   One folder open at a time per mod (opening one closes its neighbours); a folder with a single article is that article's row.
+	//   With one mod only its header is dropped. The folder of the article on the page opens by itself (links, Back, search).
+	private void DrawMod(Node mod, float width, ref float y)
 	{
-		DrawRow(n, width, ref y, depth);
-		if (n.card != null || Folded(n.key))
-			return;
-		foreach (Node k in n.kids)
-			DrawBranch(k, width, ref y, depth + 1);
+		bool header = roots.Count > 1;
+		if (header)
+		{
+			DrawRow(mod, width, ref y, 0, header: true);
+			if (Folded(mod.key))
+				return;
+		}
+		foreach (Node k in mod.kids)
+		{
+			Node only = k.card != null ? k : OnlyLeaf(k);
+			if (only != null)
+			{
+				DrawRow(only, width, ref y, 0);
+				continue;
+			}
+			DrawRow(k, width, ref y, 0, siblings: mod.kids);
+			if (!Folded(k.key))
+				DrawFlat(k.kids, width, ref y);
+		}
+		if (header)
+			y += 6f;
 	}
 
-	private void DrawRow(Node n, float width, ref float y, int depth)
+	private void DrawFlat(List<Node> list, float width, ref float y)
 	{
-		bool top = depth == 0 && n.card == null;
+		foreach (Node n in list)
+		{
+			if (n.card != null)
+			{
+				DrawRow(n, width, ref y, 1);
+				continue;
+			}
+			float x = Indent + 26f;
+			Text.Font = GameFont.Tiny;
+			Text.Anchor = TextAnchor.LowerLeft;
+			GUI.color = new Color(0.95f, 0.9f, 0.75f, 0.6f);
+			Widgets.Label(new Rect(x, y, width - x, 24f), NodeLabel(n).Truncate(width - x));
+			GUI.color = Color.white;
+			Text.Anchor = TextAnchor.UpperLeft;
+			Text.Font = GameFont.Small;
+			y += 26f;
+			DrawFlat(n.kids, width, ref y);
+		}
+	}
+
+	private static Node OnlyLeaf(Node folder)
+	{
+		if (folder.leafCount < 0)
+			folder.leafCount = Leaves(folder.kids).Count();
+		return folder.leafCount == 1 ? Leaves(folder.kids).First() : null;
+	}
+
+	private static CodexCardDef revealedFor;
+
+	private static void Reveal()
+	{
+		if (current == revealedFor)
+			return;
+		revealedFor = current;
+		if (current == null)
+			return;
+		foreach (Node mod in roots)
+		{
+			foreach (Node k in mod.kids)
+			{
+				if (k.card == current)
+				{
+					Opened.Add(mod.key);
+					return;
+				}
+				if (k.card != null || !Leaves(k.kids).Any(l => l.card == current))
+					continue;
+				Opened.Add(mod.key);
+				foreach (Node s in mod.kids)
+					if (s.card == null)
+						Opened.Remove(s.key);
+				Opened.Add(k.key);
+				return;
+			}
+		}
+	}
+
+	private void DrawRow(Node n, float width, ref float y, int depth, bool header = false, List<Node> siblings = null)
+	{
+		bool top = header;
 		float h = top ? RowH + 4f : RowH;
 		Rect row = new Rect(0f, y, width, h);
 		y += h;
@@ -604,13 +699,21 @@ public partial class MainTabWindow_Codex : MainTabWindow
 		Text.Anchor = TextAnchor.MiddleLeft;
 		GUI.color = n.card != null ? Color.white : new Color(0.95f, 0.9f, 0.75f);
 		string label = NodeLabel(n);
+		float labelW = width - x;
 		if (n.card == null && Folded(n.key))
 		{
+			// how many articles inside: a quiet number at the right edge
 			if (n.leafCount < 0)
 				n.leafCount = Leaves(n.kids).Count();
-			label += "  (" + n.leafCount + ")";
+			labelW -= 34f;
+			Color was = GUI.color;
+			GUI.color = new Color(1f, 1f, 1f, 0.4f);
+			Text.Anchor = TextAnchor.MiddleRight;
+			Widgets.Label(new Rect(width - 40f, row.y, 34f, h), n.leafCount.ToString());
+			Text.Anchor = TextAnchor.MiddleLeft;
+			GUI.color = was;
 		}
-		Widgets.Label(new Rect(x, row.y, width - x, h), label.Truncate(width - x));
+		Widgets.Label(new Rect(x, row.y, labelW, h), label.Truncate(labelW));
 		GUI.color = Color.white;
 		Text.Anchor = TextAnchor.UpperLeft;
 		if (Widgets.ButtonInvisible(row))
@@ -623,7 +726,13 @@ public partial class MainTabWindow_Codex : MainTabWindow
 			else
 			{
 				if (!Opened.Remove(n.key))
+				{
 					Opened.Add(n.key);
+					if (siblings != null)
+						foreach (Node s in siblings)
+							if (s != n && s.card == null)
+								Opened.Remove(s.key);
+				}
 				(Folded(n.key) ? SoundDefOf.TabClose : SoundDefOf.TabOpen).PlayOneShotOnCamera();
 			}
 		}
@@ -666,7 +775,7 @@ public partial class MainTabWindow_Codex : MainTabWindow
 		}
 		catch (Exception e)
 		{
-			// broken article: show it on its page, rest of the Codex keeps working
+			// one broken article: say so on its page, the rest of the Codex keeps working
 			Log.ErrorOnce("[ICE] codex article " + current.defName + " (" + current.modContentPack?.Name + ") failed to draw: " + e, current.shortHash ^ 0xC0DE3);
 			GUI.color = InkSoft;
 			Text.Font = GameFont.Small;
@@ -682,11 +791,11 @@ public partial class MainTabWindow_Codex : MainTabWindow
 		}
 	}
 
-	// returns bottom y
+	// Returns the bottom y.
 	private float DrawCard(Rect r, CodexCardDef c)
 	{
 		float y = r.y;
-		// title: big icon + name (unrevealed easter egg: Rare glyph + "Easter egg")
+		// title: big icon + name (an unrevealed easter egg: the Rare glyph + "Easter egg")
 		bool hidden = Hidden(c);
 		ThingDef icon = hidden ? null : c.icon;
 		string glyph = hidden ? "Rare" : c.glyph;
@@ -735,7 +844,7 @@ public partial class MainTabWindow_Codex : MainTabWindow
 		return y;
 	}
 
-	// Body of a card or a tab, top to bottom: text, image, recipe, steps, points, note, hidden line.
+	// The body of a card or of one tab, top to bottom: text, picture, recipe, steps, points, note, hidden line.
 	private float DrawBody(Rect r, float y, string text, Texture2D image, RecipeDef recipe, List<CodexStep> steps, List<CodexPoint> points,
 		string tip, string tipKind, string secret, string secretKey, CodexCardDef c, CodexTable table = null)
 	{
@@ -766,7 +875,7 @@ public partial class MainTabWindow_Codex : MainTabWindow
 				Text.Font = GameFont.Medium;
 				if (pt.thing == null && pt.glyph == "Bullet")
 				{
-					// list item: a dot instead of a picture, rows closer together
+					// A list item: a dot instead of a picture, rows close together.
 					float bw = r.width - 34f;
 					float bh = Text.CalcHeight(pt.text ?? "", bw);
 					GUI.color = Line;
@@ -825,7 +934,7 @@ public partial class MainTabWindow_Codex : MainTabWindow
 		return y;
 	}
 
-	// "See also" chips
+	// "See also" chips.
 	private float DrawLinks(Rect r, float y, List<CodexCardDef> linked)
 	{
 		{
@@ -877,7 +986,7 @@ public partial class MainTabWindow_Codex : MainTabWindow
 		return y;
 	}
 
-	// item icon: click opens its article (if it's not this one), otherwise the vanilla info card. tooltip = name
+	// An item icon: click = the article about it (not this one), else the game's info card. Tooltip = its name.
 	private void ThingLink(Rect rect, ThingDef thing, CodexCardDef from)
 	{
 		if (thing == null)
@@ -905,7 +1014,7 @@ public partial class MainTabWindow_Codex : MainTabWindow
 		}
 	}
 
-	// ingredients (+ joined) -> station -> products, read from the recipe so the numbers are always up to date
+	// ingredients (+ joined) → station → products, read from the recipe so the numbers never go stale
 	private static List<CodexStep> RecipeSteps(RecipeDef recipe)
 	{
 		var first = new CodexStep();
@@ -931,7 +1040,7 @@ public partial class MainTabWindow_Codex : MainTabWindow
 
 	private const float StepH = StepIcon + 28f + 44f; // tile + label
 
-	// row of big tiles with arrows betwen them, wraps to next row at the end of the page
+	// A row of big tiles joined by arrows; wraps to the next row when the paper ends.
 	private float DrawSteps(Rect r, float y, List<CodexStep> steps, CodexCardDef card)
 	{
 		float x = r.x;
@@ -1006,7 +1115,7 @@ public partial class MainTabWindow_Codex : MainTabWindow
 			x += w;
 			if (i < steps.Count - 1)
 			{
-				// space for the arrow: at least ArrowW, wider if the caption is long
+				// room for the arrow: at least ArrowW, wider for a long caption
 				float aw = ArrowW;
 				if (!s.arrow.NullOrEmpty())
 				{
@@ -1015,8 +1124,8 @@ public partial class MainTabWindow_Codex : MainTabWindow
 				}
 				if (x + aw + StepWidth(steps[i + 1]) > r.xMax)
 				{
-					// next tile goes to a new row, so draw a short arrow at the end of this one
-					// filled set first (ArrowSolid, ArrowLong, ArrowReturn), then the outline one
+					// the next tile starts a new row: a short arrow at the end of this one
+					// filled set first (Art/Pending/CodexIcons/arrows.png: ArrowSolid, ArrowLong, ArrowReturn), then the outline one
 					string wrap = Glyph("ArrowReturn") != null ? "ArrowReturn" : "ArrowDown";
 					if (Glyph(wrap) != null)
 						DrawGlyph(new Rect(x + 26f, tile.center.y - 24f, 48f, 48f), wrap, Line);
@@ -1062,7 +1171,7 @@ public partial class MainTabWindow_Codex : MainTabWindow
 		GUI.color = Color.white;
 	}
 
-	// smooth triangle pointing right (arrow head), built once
+	// A smooth right-pointing triangle (the arrow head), made once.
 	private static Texture2D Tri
 	{
 		get
@@ -1076,7 +1185,7 @@ public partial class MainTabWindow_Codex : MainTabWindow
 			{
 				for (int x = 0; x < W; x++)
 				{
-					// pixel is inside when |y - mid| <= (1 - x / W) * mid, soft edge 1px wide
+					// inside when |y − mid| ≤ (1 − x / W) × mid; soft edge one pixel wide
 					float mid = (H - 1) / 2f;
 					float d = (1f - (x + 0.5f) / W) * mid - Mathf.Abs(y - mid);
 					px[y * W + x] = new Color(1f, 1f, 1f, Mathf.Clamp01(d + 0.5f));

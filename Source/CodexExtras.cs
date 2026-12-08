@@ -7,7 +7,7 @@ using Verse.Sound;
 
 namespace ICE;
 
-// Tabs and spoilers, like in a wiki. spoiler = hidden text (easter eggs), so the player gets a warning first
+// Wiki tabs and spoilers.
 //
 //   <tabs>                                      <!-- under the card's own body, one tab shown at a time -->
 //     <li>
@@ -19,7 +19,7 @@ namespace ICE;
 //   <spoiler>true</spoiler>                     <!-- the whole card is an easter egg: "Easter egg" in the contents, the card asks first -->
 //   <secret>The bear is not a bear.</secret>    <!-- one hidden line: a dark box, click to read (in a card or in a tab) -->
 //
-// translation: <defName>.tabs.0.label / .tabs.0.text / .tabs.0.points.1.text ..., <defName>.secret
+// Translation: <defName>.tabs.0.label / .tabs.0.text / .tabs.0.points.1.text …, <defName>.secret.
 public class CodexTab
 {
 	[MustTranslate] public string label;
@@ -53,8 +53,8 @@ public class CodexTab
 public partial class MainTabWindow_Codex
 {
 	private static readonly Color SecretBox = new Color(0.27f, 0.21f, 0.15f);
-	private static readonly Dictionary<CodexCardDef, int> tabOf = new Dictionary<CodexCardDef, int>(); // open tab per card, this session only
-	private static readonly HashSet<string> secretsShown = new HashSet<string>();                       // revealed secret lines, this session only
+	private static readonly Dictionary<CodexCardDef, int> tabOf = new Dictionary<CodexCardDef, int>(); // the open tab, this session
+	private static readonly HashSet<string> secretsShown = new HashSet<string>();                       // hidden lines read, this session
 
 	private static HashSet<string> revealed;
 
@@ -69,7 +69,7 @@ public partial class MainTabWindow_Codex
 		}
 	}
 
-	// easter egg the player hasn't opened yet
+	// An easter egg the player has not chosen to read yet.
 	private static bool Hidden(CodexCardDef c) => c != null && c.spoiler && !Revealed.Contains(c.defName);
 
 	private static string CardLabel(CodexCardDef c) => Hidden(c) ? "ICE_Codex_Spoiler".Translate().ToString() : c.LabelCap.ToString();
@@ -85,7 +85,7 @@ public partial class MainTabWindow_Codex
 		s.Write();
 	}
 
-	// broken article: orange bar on its page, list of problems in dev mode.
+	// A broken article: an orange bar on its page; in dev mode the list of problems.
 	private float DrawProblems(Rect r, float y, CodexCardDef c)
 	{
 		Text.Font = GameFont.Small;
@@ -106,7 +106,7 @@ public partial class MainTabWindow_Codex
 		return y + h + 18f;
 	}
 
-	// warning instead of the body: short text and one button
+	// The warning instead of the body: what this is, and one button.
 	private float DrawSpoilerGate(Rect r, float y, CodexCardDef c)
 	{
 		Text.Font = GameFont.Medium;
@@ -133,7 +133,7 @@ public partial class MainTabWindow_Codex
 		return y + h + 30f;
 	}
 
-	// next to the title of a revealed easter egg, click to hide it again
+	// On a read easter egg, next to the title: click = hide it again.
 	private void DrawSpoilerBadge(Rect rect, CodexCardDef c)
 	{
 		DrawGlyph(rect.ContractedBy(4f), "Rare", Mouse.IsOver(rect) ? LinkColor : InkSoft);
@@ -145,7 +145,7 @@ public partial class MainTabWindow_Codex
 		}
 	}
 
-	// one hidden line: dark box "Spoiler - click to show", then the text on a light tile
+	// One hidden line: a dark box "Spoiler — click to show", then the text on a light tile.
 	private float DrawSecret(Rect r, float y, string secret, string key)
 	{
 		Text.Font = GameFont.Small;
@@ -184,7 +184,7 @@ public partial class MainTabWindow_Codex
 		return y + tile.height + 26f;
 	}
 
-	// tab strip, then the body of the open tab. wraps if labels don't fit
+	// A strip of tabs, then the open tab's body. Wraps when the labels do not fit.
 	private float DrawTabs(Rect r, float y, CodexCardDef c)
 	{
 		List<CodexTab> tabs = c.tabs;

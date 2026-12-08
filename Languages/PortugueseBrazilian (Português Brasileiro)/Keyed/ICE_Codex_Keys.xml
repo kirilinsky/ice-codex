@@ -19,7 +19,6 @@
   <ICE_Codex_BuiltFrom>Construído com</ICE_Codex_BuiltFrom>
   <ICE_Codex_MoreRows>+{0} mais</ICE_Codex_MoreRows>
   <ICE_Codex_Days>{0} dias</ICE_Codex_Days>
-  <ICE_Settings_CodexHeader>Codex</ICE_Settings_CodexHeader>
   <ICE_Settings_CodexHideLocked>Ocultar o que ainda não foi pesquisado</ICE_Settings_CodexHideLocked>
   <ICE_Settings_CodexHideLockedDesc>Artigos do Codex sobre construções e receitas que a colônia ainda não pesquisou ficam ocultos, sem spoilers. Desligue para ler tudo. A mesma caixa está na janela do Codex.</ICE_Settings_CodexHideLockedDesc>
   <ICE_Codex_Spoiler>Easter egg</ICE_Codex_Spoiler>
@@ -29,4 +28,5 @@
   <ICE_Codex_Secret>Spoiler: clique para mostrar</ICE_Codex_Secret>
   <ICE_Codex_Broken>Este artigo tem um erro (mod: {0}). O resto do códice funciona; detalhes no log.</ICE_Codex_Broken>
   <ICE_Codex_ArticleProblems>Este artigo tem erros de marcação e foi corrigido automaticamente. Autor de {0}: verifique {1} (o modo dev mostra a lista, detalhes no log).</ICE_Codex_ArticleProblems>
+  <ICE_Codex_CollapseAll>Recolher tudo</ICE_Codex_CollapseAll>
 </LanguageData>

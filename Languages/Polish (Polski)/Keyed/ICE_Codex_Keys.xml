@@ -19,7 +19,6 @@
   <ICE_Codex_BuiltFrom>Budowane z</ICE_Codex_BuiltFrom>
   <ICE_Codex_MoreRows>+{0} więcej</ICE_Codex_MoreRows>
   <ICE_Codex_Days>dni: {0}</ICE_Codex_Days>
-  <ICE_Settings_CodexHeader>Codex</ICE_Settings_CodexHeader>
   <ICE_Settings_CodexHideLocked>Ukrywaj to, czego jeszcze nie zbadano</ICE_Settings_CodexHideLocked>
   <ICE_Settings_CodexHideLockedDesc>Artykuły Codex o budynkach i przepisach, których kolonia jeszcze nie zbadała, są ukryte, bez spoilerów. Wyłącz, by czytać wszystko. Ten sam znacznik jest w oknie Codex.</ICE_Settings_CodexHideLockedDesc>
   <ICE_Codex_Spoiler>Easter egg</ICE_Codex_Spoiler>
@@ -29,4 +28,5 @@
   <ICE_Codex_Secret>Spoiler: kliknij, aby pokazać</ICE_Codex_Secret>
   <ICE_Codex_Broken>Ten artykuł ma błąd (mod: {0}). Reszta kodeksu działa; szczegóły w logu.</ICE_Codex_Broken>
   <ICE_Codex_ArticleProblems>Ten artykuł ma błędy w znacznikach i został poprawiony automatycznie. Autorze {0}: sprawdź {1} (tryb deweloperski pokazuje listę, szczegóły w logu).</ICE_Codex_ArticleProblems>
+  <ICE_Codex_CollapseAll>Zwiń wszystko</ICE_Codex_CollapseAll>
 </LanguageData>

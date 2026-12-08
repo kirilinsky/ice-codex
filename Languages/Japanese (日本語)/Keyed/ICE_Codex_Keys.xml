@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ICE_Codex_Search>検索…</ICE_Codex_Search>
+  <ICE_Codex_Empty>図鑑にはまだ何もありません。</ICE_Codex_Empty>
+  <ICE_Codex_NoResults>見つかりませんでした。</ICE_Codex_NoResults>
+  <ICE_Codex_Back>◀ 戻る</ICE_Codex_Back>
+  <ICE_Codex_SeeAlso>関連項目</ICE_Codex_SeeAlso>
+  <ICE_Codex_OpenArticle>クリック：「{0}」を開く</ICE_Codex_OpenArticle>
+  <ICE_Codex_HideLocked>未研究のものを隠す</ICE_Codex_HideLocked>
+  <ICE_Codex_HiddenTip>研究するまで隠れている項目：{0}件。チェックを外すとすべて表示されます。</ICE_Codex_HiddenTip>
+  <ICE_Codex_TooMany>最初の{0}件のみ表示しています。</ICE_Codex_TooMany>
+  <ICE_Codex_More>もっと見る：どこから来て、何に使うか</ICE_Codex_More>
+  <ICE_Codex_MadeAt>作る場所</ICE_Codex_MadeAt>
+  <ICE_Codex_UsedIn>使い道</ICE_Codex_UsedIn>
+  <ICE_Codex_Dried>干す・漬ける</ICE_Codex_Dried>
+  <ICE_Codex_GrowsOn>収穫元</ICE_Codex_GrowsOn>
+  <ICE_Codex_Gives>収穫物</ICE_Codex_Gives>
+  <ICE_Codex_Research>研究</ICE_Codex_Research>
+  <ICE_Codex_BuiltFrom>材料</ICE_Codex_BuiltFrom>
+  <ICE_Codex_MoreRows>ほか{0}件</ICE_Codex_MoreRows>
+  <ICE_Codex_Days>{0}日</ICE_Codex_Days>
+  <ICE_Settings_CodexHideLocked>まだ研究していないものを隠す</ICE_Settings_CodexHideLocked>
+  <ICE_Settings_CodexHideLockedDesc>入植地がまだ研究していない建物やレシピの Codex 項目を隠します。ネタバレなし。オフにするとすべて表示されます。Codex ウィンドウにも同じチェックがあります。</ICE_Settings_CodexHideLockedDesc>
+  <ICE_Codex_Spoiler>イースターエッグ</ICE_Codex_Spoiler>
+  <ICE_Codex_SpoilerWarn>ここにはイースターエッグが隠れています。今読むと驚きが台無しに。ゲームの中で出会うほうがきっと楽しいはず。</ICE_Codex_SpoilerWarn>
+  <ICE_Codex_Reveal>それでも見る</ICE_Codex_Reveal>
+  <ICE_Codex_SpoilerHide>イースターエッグ。クリックでまた隠します。</ICE_Codex_SpoilerHide>
+  <ICE_Codex_Secret>ネタバレ：クリックで表示</ICE_Codex_Secret>
+  <ICE_Codex_Broken>この項目にはエラーがあります（MOD：{0}）。図鑑のほかの部分は動きます。詳細はログにあります。</ICE_Codex_Broken>
+  <ICE_Codex_ArticleProblems>この項目のマークアップに問題があり、自動で修正されました。{0} の作者へ：{1} を確認してください（開発モードで一覧、詳細はログ）。</ICE_Codex_ArticleProblems>
+  <ICE_Codex_CollapseAll>すべて畳む</ICE_Codex_CollapseAll>
+</LanguageData>

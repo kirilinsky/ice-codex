@@ -10,7 +10,7 @@ using Verse.Sound;
 
 namespace ICE;
 
-// Wiki style tables in XML. {| ... |} maps to:
+// Wiki tables. {| … |} becomes:
 //
 //   <table>
 //     <caption>Honey by flower</caption>           <!-- |+ -->
@@ -26,8 +26,8 @@ namespace ICE;
 //     </rows>
 //   </table>
 //
-// table goes in a card or a tab, after points. translation: <defName>.table.caption, .table.header.0,
-// .table.rows.0.cells.1.text (in a tab: .tabs.0.table....)
+// A table goes in a card or a tab, after the points. Translation: <defName>.table.caption, .table.header.0,
+// .table.rows.0.cells.1.text (tab: .tabs.0.table.…).
 public class CodexTable
 {
 	[MustTranslate] public string caption;
@@ -36,7 +36,7 @@ public class CodexTable
 	public List<CodexRow> rows;
 }
 
-// <li><li>cell</li><li>cell</li></li> - cells directly inside the row
+// <li><li>cell</li><li>cell</li></li> — the cells straight inside the row.
 public class CodexRow
 {
 	public List<CodexCell> cells = new List<CodexCell>();
@@ -84,7 +84,7 @@ public class CodexCell
 
 public partial class MainTabWindow_Codex
 {
-	private static readonly Dictionary<string, int> sortOf = new Dictionary<string, int>(); // table key -> sorted column (+1, negative = descending)
+	private static readonly Dictionary<string, int> sortOf = new Dictionary<string, int>(); // table key → column (+1, negative = down)
 
 	private const float CellPad = 10f;
 	private const float CellIcon = 30f;
@@ -103,7 +103,7 @@ public partial class MainTabWindow_Codex
 		int cols = Mathf.Max(t.header?.Count ?? 0, t.rows.Max(row => row.cells.Sum(x => x.span)));
 		if (cols == 0)
 			return y;
-		// column widths: what the content needs, shrunk to fit the page if too wide (text wraps then)
+		// column widths: what the content wants, squeezed to the page when too wide (text then wraps)
 		float[] want = new float[cols];
 		for (int i = 0; i < cols; i++)
 			want[i] = 50f;
@@ -171,7 +171,7 @@ public partial class MainTabWindow_Codex
 			y += hh;
 		}
 
-		// rows (sorted on a copy, numbers compared as numbers)
+		// rows (sorted on a copy; numbers compare as numbers)
 		IEnumerable<CodexRow> rows = t.rows;
 		if (t.sortable && sortOf.TryGetValue(key, out int by) && by != 0)
 		{
@@ -221,7 +221,7 @@ public partial class MainTabWindow_Codex
 			y += rh;
 		}
 
-		// grid: outer frame + column lines (only header spans count, rows with colspan can cross them, good enough)
+		// grid: outer frame + column lines (header only spans count, rows with colspan may cross them — kept simple)
 		GUI.color = PaperEdge;
 		Widgets.DrawBox(new Rect(r.x, top, tableW, y - top));
 		GUI.color = Color.white;
@@ -250,7 +250,7 @@ public partial class MainTabWindow_Codex
 		return "";
 	}
 
-	// so "8" < "10". text is compared by the player's language
+	// "8" < "10"; text by the player's language.
 	private class SortCompare : IComparer<string>
 	{
 		public static readonly SortCompare Instance = new SortCompare();

@@ -19,7 +19,6 @@
   <ICE_Codex_BuiltFrom>建造材料</ICE_Codex_BuiltFrom>
   <ICE_Codex_MoreRows>另有 {0} 项</ICE_Codex_MoreRows>
   <ICE_Codex_Days>{0} 天</ICE_Codex_Days>
-  <ICE_Settings_CodexHeader>Codex</ICE_Settings_CodexHeader>
   <ICE_Settings_CodexHideLocked>隐藏尚未研究的内容</ICE_Settings_CodexHideLocked>
   <ICE_Settings_CodexHideLockedDesc>殖民地尚未研究的建筑和配方的 Codex 文章会隐藏，避免剧透。关闭即可全部查看。Codex 窗口里也有同一个勾选框。</ICE_Settings_CodexHideLockedDesc>
   <ICE_Codex_Spoiler>彩蛋</ICE_Codex_Spoiler>
@@ -29,4 +28,5 @@
   <ICE_Codex_Secret>剧透：点击显示</ICE_Codex_Secret>
   <ICE_Codex_Broken>此条目有错误（模组：{0}）。图鉴其余部分正常，详情见日志。</ICE_Codex_Broken>
   <ICE_Codex_ArticleProblems>此条目的标记有问题，已自动修正。{0} 的作者：请检查 {1}（开发者模式显示列表，详情见日志）。</ICE_Codex_ArticleProblems>
+  <ICE_Codex_CollapseAll>全部折叠</ICE_Codex_CollapseAll>
 </LanguageData>
